@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:etd="https://www.gov.pl/static/finanse/typy/DefinicjeTypy/" xmlns:dtsf="https://www.gov.pl/static/finanse/SF/DefinicjeTypySprawozdaniaFinansowe/2020/09/22/DefinicjeTypySprawozdaniaFinansowe/" xmlns:bnk="https://www.gov.pl/static/finanse/SF/DefinicjeTypySprawozdaniaFinansowe/2020/09/22/BankStruktury/" targetNamespace="https://www.gov.pl/static/finanse/SF/DefinicjeTypySprawozdaniaFinansowe/2020/09/22/BankWZlotych" elementFormDefault="qualified" attributeFormDefault="unqualified" version="1.0" xml:lang="pl">
+<xsd:import namespace="https://www.gov.pl/static/finanse/typy/DefinicjeTypy/" schemaLocation="https://www.gov.pl/static/finanse/typy/DefinicjeTypy/StrukturyDanych_v6-0E.xsd"/>
+	<xsd:import namespace="https://www.gov.pl/static/finanse/SF/DefinicjeTypySprawozdaniaFinansowe/2020/09/22/DefinicjeTypySprawozdaniaFinansowe/" schemaLocation="https://www.gov.pl/static/finanse/SF/DefinicjeTypySprawozdaniaFinansowe/2020/09/22/DefinicjeTypySprawozdaniaFinansowe/StrukturyDanychSprFin_v1-5.xsd"/>
+	<xsd:import namespace="https://www.gov.pl/static/finanse/SF/DefinicjeTypySprawozdaniaFinansowe/2020/09/22/BankStruktury/" schemaLocation="https://www.gov.pl/static/finanse/SF/DefinicjeTypySprawozdaniaFinansowe/2020/09/22/BankStruktury/BankStrukturyDanychSprFin_v1-5.xsd"/>
+	<xsd:element name="Bank">
+		<xsd:annotation>
+			<xsd:documentation>ZAKRES INFORMACJI WYKAZYWANYCH W SPRAWOZDANIU FINANSOWYM, O KTÓRYM MOWA W ART. 45 USTAWY, DLA BANKÓW</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="Naglowek" type="bnk:TNaglowekSprawozdaniaFinansowegoBankWZlotych">
+					<xsd:annotation>
+						<xsd:documentation>Nagłówek sprawozdania finansowego</xsd:documentation>
+					</xsd:annotation>
+				</xsd:element>
+				<xsd:element name="WprowadzenieDoSprawozdaniaFinansowego">
+					<xsd:annotation>
+						<xsd:documentation>Wprowadzenie do sprawozdania finansowego</xsd:documentation>
+					</xsd:annotation>
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:element name="P_1">
+								<xsd:annotation>
+									<xsd:documentation>Dane identyfikujące jednostkę</xsd:documentation>
+								</xsd:annotation>
+								<xsd:complexType>
+									<xsd:sequence>
+										<xsd:element name="P_1A" type="dtsf:TNazwaSiedziba">
+											<xsd:annotation>
+												<xsd:documentation>Nazwa i siedziba banku</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="P_1B" type="etd:TNrNIP">
+											<xsd:annotation>
+												<xsd:documentation>Identyfikator podatkowy NIP</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="P_1C" type="etd:TNrKRS">
+											<xsd:annotation>
+												<xsd:documentation>Numer KRS</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="P_1D" type="etd:TTekstowy">
+											<xsd:annotation>
+												<xsd:documentation>Wskazanie zakresu działalności wynikającego z udzielonych zezwoleń Komisji Nadzoru Finansowego</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+									</xsd:sequence>
+								</xsd:complexType>
+							</xsd:element>
+							<xsd:element name="P_2">
+								<xsd:annotation>
+									<xsd:documentation>Okres sprawozdania finansowego</xsd:documentation>
+								</xsd:annotation>
+								<xsd:complexType>
+									<xsd:sequence>
+										<xsd:element name="P_2A">
+											<xsd:annotation>
+												<xsd:documentation>Wskazanie okresu objętego sprawozdaniem finansowym </xsd:documentation>
+											</xsd:annotation>
+											<xsd:complexType>
+												<xsd:complexContent>
+													<xsd:extension base="dtsf:TZakresDatSF"/>
+												</xsd:complexContent>
+											</xsd:complexType>
+										</xsd:element>
+										<xsd:element name="P_2B" type="etd:TTekstowy" minOccurs="0">
+											<xsd:annotation>
+												<xsd:documentation>Powód sporządzenia sprawozdania finansowego za okres inny niż rok obrotowy</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+									</xsd:sequence>
+								</xsd:complexType>
+							</xsd:element>
+							<xsd:element name="P_3" type="xsd:boolean" minOccurs="0">
+								<xsd:annotation>
+									<xsd:documentation>Wskazanie, że sprawozdanie finansowe zawiera dane łączne, jeżeli w skład banku wchodzą jednostki organizacyjne sporządzające samodzielnie sprawozdania finansowe</xsd:documentation>
+								</xsd:annotation>
+							</xsd:element>
+							<xsd:element name="P_4">
+								<xsd:annotation>
+									<xsd:documentation>Założenie kontynuacji działalności</xsd:documentation>
+								</xsd:annotation>
+								<xsd:complexType>
+									<xsd:sequence>
+										<xsd:element name="P_4A" type="etd:TTekstowy">
+											<xsd:annotation>
+												<xsd:documentation>Wskazanie, czy sprawozdanie finansowe zostało sporządzone przy założeniu kontynuowania przez bank działalności gospodarczej w dającej się przewidzieć przyszłości</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="P_4B" type="xsd:boolean">
+											<xsd:annotation>
+												<xsd:documentation>Wskazanie, czy nie istnieją okoliczności wskazujące na zagrożenie kontynuowania działalności: true - Brak okoliczności wskazujących na zagrożenie kontynuowania działalności; false - Wystąpiły okoliczności wskazujące na zagrożenie kontynuowania działalności</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="P_4C" type="etd:TTekstowy" minOccurs="0">
+											<xsd:annotation>
+												<xsd:documentation>Opis okoliczności wskazujących na zagrożenie kontynuowania działalności</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+									</xsd:sequence>
+								</xsd:complexType>
+							</xsd:element>
+							<xsd:element name="P_5" minOccurs="0">
+								<xsd:annotation>
+									<xsd:documentation>Informacja czy sprawozdanie finansowe jest sporządzone po połączeniu jednostek i wskazanie, że jest to sprawozdanie finansowe sporządzone po połączeniu, oraz wskazanie zastosowanej metody rozliczenia połączenia</xsd:documentation>
+								</xsd:annotation>
+								<xsd:complexType>
+									<xsd:sequence>
+										<xsd:element name="P_5A" type="xsd:boolean">
+											<xsd:annotation>
+												<xsd:documentation>Wskazanie, że jest to sprawozdanie finansowe sporządzone po połączeniu: true - sprawozdanie sporządzone po połączeniu; false - sprawozdanie sporządzone przed połączeniem </xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="P_5B" type="etd:TTekstowy" minOccurs="0">
+											<xsd:annotation>
+												<xsd:documentation>Wskazanie zastosowanej metody rozliczenia połączenia</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+									</xsd:sequence>
+								</xsd:complexType>
+							</xsd:element>
+							<xsd:element name="P_6">
+								<xsd:annotation>
+									<xsd:documentation>Zasady (polityka) rachunkowości. Omówienie przyjętych zasad (polityki) rachunkowości, w zakresie w jakim ustawa pozostawia jednostce prawo wyboru, w tym:</xsd:documentation>
+								</xsd:annotation>
+								<xsd:complexType>
+									<xsd:sequence>
+										<xsd:element name="P_6A" type="etd:TTekstowy" maxOccurs="unbounded">
+											<xsd:annotation>
+												<xsd:documentation>metod wyceny aktywów i pasywów (także amortyzacji),</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="P_6B" type="etd:TTekstowy" maxOccurs="unbounded">
+											<xsd:annotation>
+												<xsd:documentation>ustalenia wyniku finansowego</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="P_6C" type="etd:TTekstowy" maxOccurs="unbounded">
+											<xsd:annotation>
+												<xsd:documentation>ustalenia sposobu sporządzenia sprawozdania finansowego</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="P_6D" type="etd:TTekstowy" minOccurs="0" maxOccurs="unbounded">
+											<xsd:annotation>
+												<xsd:documentation>pozostałe</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+									</xsd:sequence>
+								</xsd:complexType>
+							</xsd:element>
+							<xsd:element name="P_7" type="etd:TTekstowy" minOccurs="0">
+								<xsd:annotation>
+									<xsd:documentation>Dokonane w ciągu roku obrotowego zmiany zasad (polityki) rachunkowości, w tym metody wyceny, wraz z uzasadnieniem ich wprowadzenia, jeżeli wywierają one istotny wpływ na sprawozdanie finansowe, ze wskazaniem spowodowanej tymi zmianami różnicy w wyniku finansowym</xsd:documentation>
+								</xsd:annotation>
+							</xsd:element>
+							<xsd:element name="P_8" type="etd:TTekstowy" minOccurs="0">
+								<xsd:annotation>
+									<xsd:documentation>Dokonane w stosunku do poprzedniego sprawozdania finansowego zmiany sposobu sporządzania sprawozdania finansowego wraz z uzasadnieniem ich wprowadzenia i skutkami w zakresie przedstawiania sytuacji majątkowej i finansowej banku</xsd:documentation>
+								</xsd:annotation>
+							</xsd:element>
+							<xsd:element name="P_9" minOccurs="0">
+								<xsd:annotation>
+									<xsd:documentation>Informacje o błędach i korektach</xsd:documentation>
+								</xsd:annotation>
+								<xsd:complexType>
+									<xsd:sequence maxOccurs="unbounded">
+										<xsd:element name="P_9A" type="etd:TTekstowy">
+											<xsd:annotation>
+												<xsd:documentation>Rodzaj popełnionego błędu</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="P_9B" type="dtsf:TKwota3" minOccurs="0">
+											<xsd:annotation>
+												<xsd:documentation>Kwota korekty dotycząca bieżącego roku obrotowego</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="P_9C" type="dtsf:TKwota3" minOccurs="0">
+											<xsd:annotation>
+												<xsd:documentation>Kwota korekty dotycząca okresów wcześniejszych</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+									</xsd:sequence>
+								</xsd:complexType>
+							</xsd:element>
+							<xsd:element name="P_10" type="etd:TTekstowy" minOccurs="0">
+								<xsd:annotation>
+									<xsd:documentation>Informacje o znaczących zdarzeniach, które wystąpiły po dniu bilansowym i nie zostały uwzględnione w innych częściach sprawozdania finansowego</xsd:documentation>
+								</xsd:annotation>
+							</xsd:element>
+							<xsd:element name="P_11" type="etd:TTekstowy" minOccurs="0">
+								<xsd:annotation>
+									<xsd:documentation>Informacje o znaczących zdarzeniach dotyczących lat ubiegłych, które zostały ujęte w sprawozdaniu finansowym roku obrotowego</xsd:documentation>
+								</xsd:annotation>
+							</xsd:element>
+							<xsd:element name="P_12">
+								<xsd:annotation>
+									<xsd:documentation>Informacje o wynagrodzeniu biegłego rewidenta lub podmiotu uprawnionego do badania sprawozdań finansowych, wypłaconym lub należnym za rok obrotowy odrębnie za:</xsd:documentation>
+								</xsd:annotation>
+								<xsd:complexType>
+									<xsd:sequence>
+										<xsd:sequence maxOccurs="unbounded">
+											<xsd:element name="P_12A" type="dtsf:TKwota3">
+												<xsd:annotation>
+													<xsd:documentation>Obowiązkowe badanie rocznego sprawozdania finansowego</xsd:documentation>
+												</xsd:annotation>
+											</xsd:element>
+											<xsd:element name="P_12A_Opis" type="etd:TTekstowy">
+												<xsd:annotation>
+													<xsd:documentation>Informacja o obowiązkowym badaniu rocznego sprawozdania finansowego</xsd:documentation>
+												</xsd:annotation>
+											</xsd:element>
+										</xsd:sequence>
+										<xsd:sequence minOccurs="0" maxOccurs="unbounded">
+											<xsd:element name="P_12B" type="dtsf:TKwota3" minOccurs="0">
+												<xsd:annotation>
+													<xsd:documentation>Inne usługi poświadczające</xsd:documentation>
+												</xsd:annotation>
+											</xsd:element>
+											<xsd:element name="P_12B_Opis" type="etd:TTekstowy" minOccurs="0">
+												<xsd:annotation>
+													<xsd:documentation>Informacja o innych usługach poświadczających</xsd:documentation>
+												</xsd:annotation>
+											</xsd:element>
+										</xsd:sequence>
+										<xsd:sequence minOccurs="0" maxOccurs="unbounded">
+											<xsd:element name="P_12C" type="dtsf:TKwota3" minOccurs="0">
+												<xsd:annotation>
+													<xsd:documentation>usługi doradztwa podatkowego</xsd:documentation>
+												</xsd:annotation>
+											</xsd:element>
+											<xsd:element name="P_12C_Opis" type="etd:TTekstowy" minOccurs="0">
+												<xsd:annotation>
+													<xsd:documentation>Opis do kwoty usług doradztwa podatkowego</xsd:documentation>
+												</xsd:annotation>
+											</xsd:element>
+										</xsd:sequence>
+										<xsd:sequence minOccurs="0" maxOccurs="unbounded">
+											<xsd:element name="P_12D" type="dtsf:TKwota3" minOccurs="0">
+												<xsd:annotation>
+													<xsd:documentation>pozostałe usługi</xsd:documentation>
+												</xsd:annotation>
+											</xsd:element>
+											<xsd:element name="P_12D_Opis" type="etd:TTekstowy" minOccurs="0">
+												<xsd:annotation>
+													<xsd:documentation>Opis do kwoty pozostałych usług</xsd:documentation>
+												</xsd:annotation>
+											</xsd:element>
+										</xsd:sequence>
+									</xsd:sequence>
+								</xsd:complexType>
+							</xsd:element>
+							<xsd:element name="P_13" type="dtsf:TPozycjaUzytkownika" minOccurs="0" maxOccurs="unbounded">
+								<xsd:annotation>
+									<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+								</xsd:annotation>
+							</xsd:element>
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+				<xsd:element name="Bilans" type="bnk:BilansBank">
+					<xsd:annotation>
+						<xsd:documentation>Bilans</xsd:documentation>
+					</xsd:annotation>
+				</xsd:element>
+				<xsd:element name="Pozabilansowe" type="bnk:PozabilansoweBank">
+					<xsd:annotation>
+						<xsd:documentation>Pozycje pozabilansowe</xsd:documentation>
+					</xsd:annotation>
+				</xsd:element>
+				<xsd:element name="RZiS" type="bnk:RZiSBank">
+					<xsd:annotation>
+						<xsd:documentation>Rachunek zysków i strat</xsd:documentation>
+					</xsd:annotation>
+				</xsd:element>
+				<xsd:element name="ZestZmianWKapitale" type="bnk:ZestZmianWKapitaleBank">
+					<xsd:annotation>
+						<xsd:documentation>Zestawienie zmian w kapitale (funduszu) własnym</xsd:documentation>
+					</xsd:annotation>
+				</xsd:element>
+				<xsd:element name="RachunekPrzeplywowBank" type="bnk:RachunekPrzeplywowBank">
+					<xsd:annotation>
+						<xsd:documentation>Rachunek przepływów pieniężnych</xsd:documentation>
+					</xsd:annotation>
+				</xsd:element>
+				<xsd:element name="DodatkoweInformacjeIObjasnieniaBank">
+					<xsd:annotation>
+						<xsd:documentation>Dodatkowe informacje i objaśnienia - w dodatkowych informacjach i objaśnieniach ujawnieniu podlegają informacje o aktywach i pasywach, zobowiązaniach pozabilansowych, elementach rachunku zysków i strat, zestawienia zmian w kapitale własnym oraz rachunku przepływów pieniężnych, a także informacje o zarządzaniu ryzykiem związanym z prowadzoną przez bank działalnością, informacje dotyczące instrumentów finansowych klientów, w zakresie niezbędnym do lepszego zrozumienia sytuacji finansowej i majątkowej, a także wyniku finansowego banku.</xsd:documentation>
+					</xsd:annotation>
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:element name="DodatkoweInformacjeIObjasnienia" type="dtsf:TInformacjaDodatkowa" maxOccurs="unbounded">
+								<xsd:annotation>
+									<xsd:documentation>Dodatkowe informacje i objaśnienia - w dodatkowych informacjach i objaśnieniach ujawnieniu podlegają informacje o aktywach i pasywach, zobowiązaniach pozabilansowych, elementach rachunku zysków i strat, zestawienia zmian w kapitale własnym oraz rachunku przepływów pieniężnych, a także informacje o zarządzaniu ryzykiem związanym z prowadzoną przez bank działalnością, informacje dotyczące instrumentów finansowych klientów, w zakresie niezbędnym do lepszego zrozumienia sytuacji finansowej i majątkowej, a także wyniku finansowego banku.</xsd:documentation>
+								</xsd:annotation>
+							</xsd:element>
+							<xsd:element name="InformacjaDodatkowaDotyczacaPodatkuDochodowego" type="dtsf:TInformacjaDodatkowaDotyczacaPodatkuDochodowego" minOccurs="0">
+								<xsd:annotation>
+									<xsd:documentation>Rozliczenie różnicy pomiędzy podstawą opodatkowania podatkiem dochodowym a wynikiem finansowym (zyskiem, stratą) brutto. Wypełniają wyłącznie jednostki zobowiązane.</xsd:documentation>
+								</xsd:annotation>
+							</xsd:element>
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+</xsd:schema>

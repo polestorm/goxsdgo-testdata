@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2018/08/24/eD/DefinicjeTypy/" xmlns:dtsf="http://www.mf.gov.pl/schematy/SF/DefinicjeTypySprawozdaniaFinansowe/2018/07/09/DefinicjeTypySprawozdaniaFinansowe/" xmlns:tns="http://www.mf.gov.pl/schematy/SF/DefinicjeTypySprawozdaniaFinansowe/2019/12/23/OrganizacjaInna" targetNamespace="http://www.mf.gov.pl/schematy/SF/DefinicjeTypySprawozdaniaFinansowe/2019/12/23/OrganizacjaInna" elementFormDefault="qualified" attributeFormDefault="unqualified" version="1.0" xml:lang="pl">
+	<xsd:import namespace="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2018/08/24/eD/DefinicjeTypy/" schemaLocation="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2018/08/24/eD/DefinicjeTypy/StrukturyDanych_v5-0E.xsd"/>
+	<xsd:import namespace="http://www.mf.gov.pl/schematy/SF/DefinicjeTypySprawozdaniaFinansowe/2018/07/09/DefinicjeTypySprawozdaniaFinansowe/" schemaLocation="https://www.gov.pl/documents/2034621/2182793/StrukturyDanychSprFin_v1-2.xsd"/>
+	<xsd:element name="OrganizacjaInna">
+		<xsd:annotation>
+			<xsd:documentation>Zakres informacyjny sprawozdania finansowego</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="Naglowek" type="tns:TNaglowekSprawozdaniaFinansowegoOrganizacjaInna">
+					<xsd:annotation>
+						<xsd:documentation>Nagłówek sprawozdania finansowego</xsd:documentation>
+					</xsd:annotation>
+				</xsd:element>
+				<xsd:element name="OrganizacjaInna">
+					<xsd:annotation>
+						<xsd:documentation>Dane identyfikujące organizację</xsd:documentation>
+					</xsd:annotation>
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:element name="P_1A" type="dtsf:TNazwaSiedziba">
+								<xsd:annotation>
+									<xsd:documentation>Firma, siedziba albo miejsce zamieszkania</xsd:documentation>
+								</xsd:annotation>
+							</xsd:element>
+							<xsd:element name="P_1B" type="dtsf:TAdresZOpcZagranicznym">
+								<xsd:annotation>
+									<xsd:documentation>Adres</xsd:documentation>
+								</xsd:annotation>
+							</xsd:element>
+							<xsd:element name="P_1C" type="etd:TNrNIP">
+								<xsd:annotation>
+									<xsd:documentation>Identyfikator podatkowy NIP</xsd:documentation>
+								</xsd:annotation>
+							</xsd:element>
+							<xsd:element name="P_1D" type="etd:TNrKRS" minOccurs="0">
+								<xsd:annotation>
+									<xsd:documentation>Numer KRS</xsd:documentation>
+								</xsd:annotation>
+							</xsd:element>
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+				<xsd:element name="P_1" type="dtsf:TPozycjaUzytkownika" minOccurs="0" maxOccurs="unbounded">
+					<xsd:annotation>
+						<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki organizacji</xsd:documentation>
+					</xsd:annotation>
+				</xsd:element>
+				<xsd:element name="ElementySF">
+					<xsd:annotation>
+						<xsd:documentation>Elementy sprawozdania finansowego</xsd:documentation>
+					</xsd:annotation>
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:sequence maxOccurs="unbounded">
+								<xsd:annotation>
+									<xsd:documentation>Obowiązkowe elementy sprawozdania finansowego</xsd:documentation>
+								</xsd:annotation>
+								<xsd:element name="Opis" type="etd:TTekstowy">
+									<xsd:annotation>
+										<xsd:documentation>Opis</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Plik" type="dtsf:TZalacznik" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Załączony plik</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+							<xsd:element name="InformacjaDodatkowaDotyczacaPodatkuDochodowego" type="dtsf:TInformacjaDodatkowaDotyczacaPodatkuDochodowego" minOccurs="0">
+								<xsd:annotation>
+									<xsd:documentation>Rozliczenie różnicy pomiędzy podstawą opodatkowania podatkiem dochodowym a wynikiem finansowym (zyskiem, stratą) brutto. Wypełniają wyłącznie jednostki zobowiązane.</xsd:documentation>
+								</xsd:annotation>
+							</xsd:element>
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:complexType name="TNaglowekSprawozdaniaFinansowegoOrganizacjaInna">
+		<xsd:annotation>
+			<xsd:documentation>Nagłówek sprawozdania finansowego</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="dtsf:TNaglowekSprawozdaniaFinansowego">
+				<xsd:sequence>
+					<xsd:element name="KodSprawozdania" fixed="SprFinOrganizacjaInna">
+						<xsd:complexType>
+							<xsd:simpleContent>
+								<xsd:extension base="xsd:string">
+									<xsd:attribute name="kodSystemowy" type="xsd:string" use="required" fixed="SOI (1)"/>
+									<xsd:attribute name="wersjaSchemy" type="xsd:string" use="required" fixed="1-0"/>
+								</xsd:extension>
+							</xsd:simpleContent>
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="WariantSprawozdania">
+						<xsd:simpleType>
+							<xsd:restriction base="xsd:string">
+								<xsd:enumeration value="1"/>
+							</xsd:restriction>
+						</xsd:simpleType>
+					</xsd:element>
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<InitUpload xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://e-dokumenty.mf.gov.pl">
+	<DocumentType>JPK</DocumentType>
+	<Version>01.02.01.20160617</Version>
+	<EncryptionKey algorithm="RSA" mode="ECB" padding="PKCS#1" encoding="Base64">H7fQ9pzB0U2AbSFVDKjK/DQ5lo4BAZr9OiTs5QFH8kEbasJTSfrVgkargu03UvJTBxhabhQ3ESFDe/sl3dAa+S6RNH9oL72yug4AzBHIGo8CoIzFRc5dsGhbY6E5fxAeH1A6Dtly2YiO8bFWyQLkhIJNDFUiHos+PGSikbWlSuG/wsw1+T5uBDJvKnZJfCdKI45yW8aKJDGjyIu7rrhGJCZQu7LsDRYE7zTt/j70XWMzy4aVwk8EviGpw7lHA6xQL+MrExpYfGDBNmZrgLdOSRpSjnIdxuvdvuSVa2DInd/bqTH/bW9CTIqz4mBjXOlSKE8H3VqqJSB8IOQz5NjDbA==</EncryptionKey>
+	<DocumentList>
+		<Document>
+			<FormCode systemCode="JPK_V7K (1)" schemaVersion="1-2E">JPK_VAT</FormCode>
+			<FileName>jpk.xml</FileName>
+			<ContentLength>6292</ContentLength>
+			<HashValue algorithm="SHA-256" encoding="Base64">fEkx8HHhFJQWVGKCNa4jDnk5A8yq5qE6R4cC9ltUIKY=</HashValue>
+			<FileSignatureList filesNumber="1">
+				<Packaging>
+					<SplitZip type="split" mode="zip"/>
+				</Packaging>
+				<Encryption>
+					<AES size="256" block="16" mode="CBC" padding="PKCS#7">
+						<IV bytes="16" encoding="Base64">jAHqzeVx/eNvvLj8ERvN8Q==</IV>
+					</AES>
+				</Encryption>
+				<FileSignature>
+					<OrdinalNumber>1</OrdinalNumber>
+					<FileName>jpk1.zip</FileName>
+					<ContentLength>1824</ContentLength>
+					<HashValue algorithm="MD5" encoding="Base64">UNtsHcMG8YAUoKPGEjc8VQ==</HashValue>
+				</FileSignature>
+			</FileSignatureList>
+		</Document>
+	</DocumentList>
+</InitUpload>

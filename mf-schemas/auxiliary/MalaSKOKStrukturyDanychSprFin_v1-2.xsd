@@ -1,0 +1,3156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:dtsf="http://www.mf.gov.pl/schematy/SF/DefinicjeTypySprawozdaniaFinansowe/2018/07/09/DefinicjeTypySprawozdaniaFinansowe/" xmlns:mskok="http://www.mf.gov.pl/schematy/SF/DefinicjeTypySprawozdaniaFinansowe/2018/07/09/MSKOKStruktury" targetNamespace="http://www.mf.gov.pl/schematy/SF/DefinicjeTypySprawozdaniaFinansowe/2018/07/09/MSKOKStruktury" elementFormDefault="qualified" attributeFormDefault="unqualified" version="1.0" xml:lang="pl">
+	<xsd:import namespace="http://www.mf.gov.pl/schematy/SF/DefinicjeTypySprawozdaniaFinansowe/2018/07/09/DefinicjeTypySprawozdaniaFinansowe/" schemaLocation="https://www.gov.pl/documents/2034621/2182793/StrukturyDanychSprFin_v1-2.xsd"/>
+	<xsd:complexType name="TNaglowekSprawozdaniaFinansowegoMSKOKWZlotych">
+		<xsd:annotation>
+			<xsd:documentation>Nagłówek sprawozdania finansowego dla małej spółdzielczej kasy oszczędnościowo-kredytowej w złotych</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="dtsf:TNaglowekSprawozdaniaFinansowego">
+				<xsd:sequence>
+					<xsd:element name="KodSprawozdania" fixed="SprFinMSKOKWZlotych">
+						<xsd:complexType>
+							<xsd:simpleContent>
+								<xsd:extension base="xsd:string">
+									<xsd:attribute name="kodSystemowy" type="xsd:string" use="required" fixed="SFMSKOKZ (1)"/>
+									<xsd:attribute name="wersjaSchemy" type="xsd:string" use="required" fixed="1-2"/>
+								</xsd:extension>
+							</xsd:simpleContent>
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="WariantSprawozdania">
+						<xsd:simpleType>
+							<xsd:restriction base="xsd:string">
+								<xsd:enumeration value="1"/>
+							</xsd:restriction>
+						</xsd:simpleType>
+					</xsd:element>
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<xsd:complexType name="TNaglowekSprawozdaniaFinansowegoMSKOKWTysiacach">
+		<xsd:annotation>
+			<xsd:documentation>Nagłówek sprawozdania finansowego dla małej spółdzielczej kasy oszczędnościowo-kredytowej w tysiącach</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="dtsf:TNaglowekSprawozdaniaFinansowego">
+				<xsd:sequence>
+					<xsd:element name="KodSprawozdania" fixed="SprFinMSKOKWTysiacach">
+						<xsd:complexType>
+							<xsd:simpleContent>
+								<xsd:extension base="xsd:string">
+									<xsd:attribute name="kodSystemowy" type="xsd:string" use="required" fixed="SFMSKOKT (1)"/>
+									<xsd:attribute name="wersjaSchemy" type="xsd:string" use="required" fixed="1-2"/>
+								</xsd:extension>
+							</xsd:simpleContent>
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="WariantSprawozdania">
+						<xsd:simpleType>
+							<xsd:restriction base="xsd:string">
+								<xsd:enumeration value="1"/>
+							</xsd:restriction>
+						</xsd:simpleType>
+					</xsd:element>
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<xsd:complexType name="BilansMSKOK">
+		<xsd:annotation>
+			<xsd:documentation>Bilans kasy</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="Aktywa">
+				<xsd:annotation>
+					<xsd:documentation>Aktywa razem</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TKwotyPozycji">
+							<xsd:sequence minOccurs="0">
+								<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Aktywa_I" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Aktywa pieniężne</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TKwotyPozycji">
+												<xsd:sequence minOccurs="0">
+													<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_I_1" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Środki pieniężne w kasie</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_I_2" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Środki na rachunkach</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Aktywa_II" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Aktywa finansowe wyceniane w wartości godziwej przez wynik finansowy, w tym aktywa finansowe przeznaczone do obrotu</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TKwotyPozycji">
+												<xsd:sequence minOccurs="0">
+													<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_II_1" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Aktywa finansowe wyceniane w wartości godziwej przez wynik finansowy</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TKwotyPozycji">
+																	<xsd:sequence minOccurs="0">
+																		<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="Aktywa_II_1_A" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Instrumenty kapitałowe</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="Aktywa_II_1_B" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Dłużne papiery wartościowe</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="Aktywa_II_1_C" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Pozostałe</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_II_2" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Aktywa finansowe przeznaczone do obrotu</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TKwotyPozycji">
+																	<xsd:sequence minOccurs="0">
+																		<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="Aktywa_II_2_A" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Instrumenty kapitałowe</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="Aktywa_II_2_B" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Dłużne papiery wartościowe</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="Aktywa_II_2_C" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Pozostałe</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Aktywa_III" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Aktywa finansowe dostępne do sprzedaży</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TKwotyPozycji">
+												<xsd:sequence minOccurs="0">
+													<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_III_1" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Instrumenty kapitałowe</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_III_2" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Dłużne papiery wartościowe</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_III_3" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Pozostałe</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Aktywa_IV" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Kredyty i pożyczki oraz inne należności</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TKwotyPozycji">
+												<xsd:sequence minOccurs="0">
+													<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_IV_1" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Kredyty i pożyczki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_IV_2" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Dłużne papiery wartościowe</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_IV_3" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Pozostałe</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_5" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Aktywa_V" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Aktywa finansowe utrzymywane do terminu wymagalności</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TKwotyPozycji">
+												<xsd:sequence minOccurs="0">
+													<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_V_1" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Dłużne papiery wartościowe</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_V_2" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Pozostałe</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_6" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Aktywa_VI" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Rzeczowe aktywa trwałe</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_7" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Aktywa_VII" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Wartości niematerialne i prawne</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_8" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Aktywa_VIII" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Rozliczenia międzyokresowe</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TKwotyPozycji">
+												<xsd:sequence minOccurs="0">
+													<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_VIII_1" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Aktywa z tytułu odroczonego podatku dochodowego</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_VIII_2" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Pozostałe rozliczenia międzyokresowe</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_9" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Aktywa_IX" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Inne aktywa</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TKwotyPozycji">
+												<xsd:sequence minOccurs="0">
+													<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_IX_1" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>- w tym wkłady na fundusz stabilizacyjny</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_10" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="Pasywa">
+				<xsd:annotation>
+					<xsd:documentation>Pasywa łącznie</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TKwotyPozycji">
+							<xsd:sequence minOccurs="0">
+								<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Pasywa_I" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Zobowiązania finansowe wyceniane w wartości godziwej przez wynik finansowy, w tym zobowiązania finansowe przeznaczone do obrotu</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TKwotyPozycji">
+												<xsd:sequence minOccurs="0">
+													<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Pasywa_I_1" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Zobowiązania finansowe wyceniane w wartości godziwej przez wynik finansowy</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TKwotyPozycji">
+																	<xsd:sequence minOccurs="0">
+																		<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="Pasywa_I_1_A" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Oszczędności</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="Pasywa_I_1_B" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Zobowiązania finansowe z tytułu własnej emisji</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="Pasywa_I_1_C" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Pozostałe zobowiązania</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Pasywa_I_2" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Zobowiązania finansowe przeznaczone do obrotu</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TKwotyPozycji">
+																	<xsd:sequence minOccurs="0">
+																		<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="Pasywa_I_2_A" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Oszczędności</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="Pasywa_I_2_B" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Zobowiązania finansowe z tytułu własnej emisji</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="Pasywa_I_2_C" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Pozostałe zobowiązania</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Pasywa_II" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Zobowiązania finansowe wyceniane według skorygowanej ceny nabycia</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TKwotyPozycji">
+												<xsd:sequence minOccurs="0">
+													<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Pasywa_II_1" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Oszczędności</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Pasywa_II_2" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Zobowiązania finansowe z tytułu własnej emisji</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Pasywa_II_3" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Pozostałe zobowiązania</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Pasywa_III" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Rezerwy</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TKwotyPozycji">
+												<xsd:sequence minOccurs="0">
+													<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Pasywa_III_1" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Rezerwa z tytułu odroczonego podatku dochodowego</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Pasywa_III_2" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Inne rezerwy</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Pasywa_IV" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Zobowiązania z tytułu podatków</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_5" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Pasywa_V" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Rozliczenia międzyokresowe</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_6" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Pasywa_VI" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Fundusze specjalne i inne zobowiązania</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_7" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Pasywa_VII" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Zobowiązania i rezerwy na zobowiązania łącznie</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_8" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Pasywa_VIII" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Fundusz udziałowy</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_9" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Pasywa_IX" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Fundusz zasobowy</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_10" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Pasywa_X" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Fundusz z aktualizacji wyceny, w tym dotyczący:</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TKwotyPozycji">
+												<xsd:sequence minOccurs="0">
+													<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Pasywa_X_1" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Rzeczowego majątku trwałego</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Pasywa_X_2" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Aktywów finansowych dostępnych do sprzedaży</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_11" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Pasywa_XI" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Zysk (strata) z lat ubiegłych</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_12" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Pasywa_XII" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Zysk (strata) netto</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_13" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Pasywa_XIII" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Fundusze łącznie</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_14" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="WspolczynnikWyplacalnosci" type="dtsf:TWspolczynnikiPozycji">
+				<xsd:annotation>
+					<xsd:documentation>Współczynnik wypłacalności</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="ZobowiazaniaPozabilansoweMSKOK">
+		<xsd:annotation>
+			<xsd:documentation>Zobowiązania pozabilansowe udzielone i otrzymane</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="dtsf:TKwotyPozycji">
+				<xsd:sequence minOccurs="0">
+					<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+						<xsd:annotation>
+							<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+						</xsd:annotation>
+					</xsd:element>
+					<xsd:element name="ZobowiazaniaPozabilansowe_1" minOccurs="0">
+						<xsd:annotation>
+							<xsd:documentation>Zobowiązania udzielone</xsd:documentation>
+						</xsd:annotation>
+						<xsd:complexType>
+							<xsd:complexContent>
+								<xsd:extension base="dtsf:TKwotyPozycji">
+									<xsd:sequence minOccurs="0">
+										<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+											<xsd:annotation>
+												<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="ZobowiazaniaPozabilansowe_1_A" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+											<xsd:annotation>
+												<xsd:documentation>Linie kredytowe</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+											<xsd:annotation>
+												<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="ZobowiazaniaPozabilansowe_1_B" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+											<xsd:annotation>
+												<xsd:documentation>Poręczenia</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+											<xsd:annotation>
+												<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="ZobowiazaniaPozabilansowe_1_C" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+											<xsd:annotation>
+												<xsd:documentation>Inne</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+											<xsd:annotation>
+												<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+									</xsd:sequence>
+								</xsd:extension>
+							</xsd:complexContent>
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+						<xsd:annotation>
+							<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+						</xsd:annotation>
+					</xsd:element>
+					<xsd:element name="ZobowiazaniaPozabilansowe_2" minOccurs="0">
+						<xsd:annotation>
+							<xsd:documentation>Zobowiązania otrzymane</xsd:documentation>
+						</xsd:annotation>
+						<xsd:complexType>
+							<xsd:complexContent>
+								<xsd:extension base="dtsf:TKwotyPozycji">
+									<xsd:sequence minOccurs="0">
+										<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+											<xsd:annotation>
+												<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="ZobowiazaniaPozabilansowe_2_A" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+											<xsd:annotation>
+												<xsd:documentation>Linie kredytowe</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+											<xsd:annotation>
+												<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="ZobowiazaniaPozabilansowe_2_B" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+											<xsd:annotation>
+												<xsd:documentation>Gwarancje</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+											<xsd:annotation>
+												<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="ZobowiazaniaPozabilansowe_2_C" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+											<xsd:annotation>
+												<xsd:documentation>Poręczenia</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+											<xsd:annotation>
+												<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+									</xsd:sequence>
+								</xsd:extension>
+							</xsd:complexContent>
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+						<xsd:annotation>
+							<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+						</xsd:annotation>
+					</xsd:element>
+					<xsd:element name="ZobowiazaniaPozabilansowe_3" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+						<xsd:annotation>
+							<xsd:documentation>Pozostałe</xsd:documentation>
+						</xsd:annotation>
+					</xsd:element>
+					<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+						<xsd:annotation>
+							<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+						</xsd:annotation>
+					</xsd:element>
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<xsd:complexType name="RZiSMSKOK">
+		<xsd:annotation>
+			<xsd:documentation>Rachunek zysków i strat kasy</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence minOccurs="0">
+			<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="I" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Przychody z tytułu odsetek</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TKwotyPozycji">
+							<xsd:sequence minOccurs="0">
+								<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_1" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Aktywa finansowe wyceniane w wartości godziwej przez wynik finansowy, w tym aktywa finansowe przeznaczone do obrotu</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_2" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Aktywa finansowe dostępne do sprzedaży</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_3" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Aktywa finansowe utrzymywane do terminu wymagalności</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_4" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Kredyty i pożyczki oraz inne należności</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_5" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_5" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Inne aktywa</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_6" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="II" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Koszty z tytułu odsetek</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TKwotyPozycji">
+							<xsd:sequence minOccurs="0">
+								<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_1" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Aktywa finansowe wyceniane w wartości godziwej przez wynik finansowy, w tym aktywa finansowe przeznaczone do obrotu</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_2" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Zobowiązania finansowe wyceniane metodą skorygowanej ceny nabycia</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_3" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Pozostałe zobowiązania</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="III" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Wynik z tytułu odsetek (I-II)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="IV" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Przychody z tytułu dywidend</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_5" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="V" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Przychody z tytułu prowizji</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_6" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="VI" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Koszty z tytułu prowizji</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_7" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="VII" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Wynik z tytułu prowizji (V-VI)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_8" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="VIII" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Zrealizowany wynik z aktywów finansowych i zobowiązań finansowych innych niż wyceniane w wartości godziwej przez wynik finansowy oraz innych niż przeznaczone do obrotu - netto</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TKwotyPozycji">
+							<xsd:sequence minOccurs="0">
+								<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="VIII_1" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Aktywa finansowe dostępne do sprzedaży</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="VIII_2" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Aktywa finansowe utrzymywane do terminu wymagalności</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="VIII_3" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Kredyty i pożyczki oraz inne należności</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="VIII_4" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Zobowiązania finansowe wyceniane metodą skorygowanej ceny nabycia</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_5" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="VIII_5" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Pozostałe zrealizowane zyski (straty)</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_6" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_9" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="IX" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Wynik z tytułu aktywów finansowych i zobowiązań finansowych wycenianych w wartości godziwej przez wynik finansowy, w tym przeznaczonych do obrotu - netto</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_10" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="X" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Wynik z tytułu różnic kursowych - netto</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_11" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XI" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Wynik działalności kasy (III+IV+VII+/-VIII+/-IX+/-X)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_12" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XII" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Pozostałe przychody operacyjne, w tym rozwiązane odpisy aktualizujące z tytułu utraty wartości aktywów niefinansowych</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_13" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XIII" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Pozostałe koszty operacyjne, w tym odpisy aktualizujące z tytułu utraty wartości aktywów niefinansowych</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_14" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XIV" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Koszty działania kasy</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TKwotyPozycji">
+							<xsd:sequence minOccurs="0">
+								<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XIV_1" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Amortyzacja</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XIV_2" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Zużycie materiałów i energii</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XIV_3" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Usługi obce</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XIV_4" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Bieżące wpłaty na fundusz stabilizacyjny</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_5" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XIV_5" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Podatki i opłaty</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_6" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XIV_6" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Wynagrodzenia oraz ubezpieczenia społeczne i inne świadczenia</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_7" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XIV_7" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Pozostałe koszty rodzajowe</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_8" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_15" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XV" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Rezerwy i rozwiązane rezerwy - netto</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TKwotyPozycji">
+							<xsd:sequence minOccurs="0">
+								<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XV_1" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Na zobowiązania pozabilansowe finansowe</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XV_2" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Pozostałe rezerwy</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_16" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XVI" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Odpisy aktualizujące z tytułu utraty wartości i rozwiązane odpisy aktualizujące z tytułu utraty wartości aktywów finansowych - netto</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TKwotyPozycji">
+							<xsd:sequence minOccurs="0">
+								<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XVI_1" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Aktywa finansowe dostępne do sprzedaży</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XVI_2" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Aktywa finansowe utrzymywane do terminu wymagalności</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XVI_3" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Kredyty i pożyczki oraz inne należności</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_17" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XVII" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Wynik działalności operacyjnej (XI+XII-XIII-XIV-XV+/-XVI)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_18" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XVIII" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Wynik operacji nadzwyczajnych</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TKwotyPozycji">
+							<xsd:sequence minOccurs="0">
+								<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XVIII_1" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Zyski nadzwyczajne</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XVIII_2" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Straty nadzwyczajne</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_19" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XIX" type="dtsf:TPozycjaSprawozdania">
+				<xsd:annotation>
+					<xsd:documentation>Zysk (strata) brutto (XVII+/-XVIII)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_20" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XX" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Podatek dochodowy</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_21" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XXI" type="dtsf:TPozycjaSprawozdania" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Pozostałe obowiązkowe zmniejszenie zysku (zmniejszenie straty)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_22" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XXII" type="dtsf:TPozycjaSprawozdania">
+				<xsd:annotation>
+					<xsd:documentation>Zysk (strata) netto (XIX-XX+/-XXI)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_23" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="BilansMSKOKWTys">
+		<xsd:annotation>
+			<xsd:documentation>Bilans kasy</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="Aktywa">
+				<xsd:annotation>
+					<xsd:documentation>Aktywa razem</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TKwotyPozycjiTys">
+							<xsd:sequence minOccurs="0">
+								<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Aktywa_I" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Aktywa pieniężne</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TKwotyPozycjiTys">
+												<xsd:sequence minOccurs="0">
+													<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_I_1" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Środki pieniężne w kasie</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_I_2" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Środki na rachunkach</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Aktywa_II" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Aktywa finansowe wyceniane w wartości godziwej przez wynik finansowy, w tym aktywa finansowe przeznaczone do obrotu</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TKwotyPozycjiTys">
+												<xsd:sequence minOccurs="0">
+													<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_II_1" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Aktywa finansowe wyceniane w wartości godziwej przez wynik finansowy</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TKwotyPozycjiTys">
+																	<xsd:sequence minOccurs="0">
+																		<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="Aktywa_II_1_A" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Instrumenty kapitałowe</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="Aktywa_II_1_B" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Dłużne papiery wartościowe</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="Aktywa_II_1_C" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Pozostałe</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_II_2" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Aktywa finansowe przeznaczone do obrotu</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TKwotyPozycjiTys">
+																	<xsd:sequence minOccurs="0">
+																		<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="Aktywa_II_2_A" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Instrumenty kapitałowe</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="Aktywa_II_2_B" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Dłużne papiery wartościowe</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="Aktywa_II_2_C" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Pozostałe</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Aktywa_III" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Aktywa finansowe dostępne do sprzedaży</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TKwotyPozycjiTys">
+												<xsd:sequence minOccurs="0">
+													<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_III_1" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Instrumenty kapitałowe</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_III_2" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Dłużne papiery wartościowe</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_III_3" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Pozostałe</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Aktywa_IV" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Kredyty i pożyczki oraz inne należności</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TKwotyPozycjiTys">
+												<xsd:sequence minOccurs="0">
+													<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_IV_1" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Kredyty i pożyczki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_IV_2" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Dłużne papiery wartościowe</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_IV_3" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Pozostałe</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_5" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Aktywa_V" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Aktywa finansowe utrzymywane do terminu wymagalności</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TKwotyPozycjiTys">
+												<xsd:sequence minOccurs="0">
+													<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_V_1" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Dłużne papiery wartościowe</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_V_2" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Pozostałe</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_6" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Aktywa_VI" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Rzeczowe aktywa trwałe</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_7" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Aktywa_VII" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Wartości niematerialne i prawne</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_8" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Aktywa_VIII" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Rozliczenia międzyokresowe</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TKwotyPozycjiTys">
+												<xsd:sequence minOccurs="0">
+													<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_VIII_1" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Aktywa z tytułu odroczonego podatku dochodowego</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_VIII_2" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Pozostałe rozliczenia międzyokresowe</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_9" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Aktywa_IX" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Inne aktywa</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TKwotyPozycjiTys">
+												<xsd:sequence minOccurs="0">
+													<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Aktywa_IX_1" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>- w tym wkłady na fundusz stabilizacyjny</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_10" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="Pasywa">
+				<xsd:annotation>
+					<xsd:documentation>Pasywa łącznie</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TKwotyPozycjiTys">
+							<xsd:sequence minOccurs="0">
+								<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Pasywa_I" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Zobowiązania finansowe wyceniane w wartości godziwej przez wynik finansowy, w tym zobowiązania finansowe przeznaczone do obrotu</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TKwotyPozycjiTys">
+												<xsd:sequence minOccurs="0">
+													<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Pasywa_I_1" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Zobowiązania finansowe wyceniane w wartości godziwej przez wynik finansowy</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TKwotyPozycjiTys">
+																	<xsd:sequence minOccurs="0">
+																		<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="Pasywa_I_1_A" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Oszczędności</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="Pasywa_I_1_B" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Zobowiązania finansowe z tytułu własnej emisji</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="Pasywa_I_1_C" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Pozostałe zobowiązania</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Pasywa_I_2" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Zobowiązania finansowe przeznaczone do obrotu</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TKwotyPozycjiTys">
+																	<xsd:sequence minOccurs="0">
+																		<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="Pasywa_I_2_A" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Oszczędności</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="Pasywa_I_2_B" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Zobowiązania finansowe z tytułu własnej emisji</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="Pasywa_I_2_C" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Pozostałe zobowiązania</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																		<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Pasywa_II" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Zobowiązania finansowe wyceniane według skorygowanej ceny nabycia</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TKwotyPozycjiTys">
+												<xsd:sequence minOccurs="0">
+													<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Pasywa_II_1" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Oszczędności</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Pasywa_II_2" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Zobowiązania finansowe z tytułu własnej emisji</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Pasywa_II_3" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Pozostałe zobowiązania</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Pasywa_III" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Rezerwy</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TKwotyPozycjiTys">
+												<xsd:sequence minOccurs="0">
+													<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Pasywa_III_1" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Rezerwa z tytułu odroczonego podatku dochodowego</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Pasywa_III_2" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Inne rezerwy</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Pasywa_IV" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Zobowiązania z tytułu podatków</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_5" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Pasywa_V" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Rozliczenia międzyokresowe</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_6" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Pasywa_VI" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Fundusze specjalne i inne zobowiązania</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_7" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Pasywa_VII" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Zobowiązania i rezerwy na zobowiązania łącznie</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_8" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Pasywa_VIII" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Fundusz udziałowy</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_9" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Pasywa_IX" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Fundusz zasobowy</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_10" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Pasywa_X" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Fundusz z aktualizacji wyceny, w tym dotyczący:</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TKwotyPozycjiTys">
+												<xsd:sequence minOccurs="0">
+													<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Pasywa_X_1" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Rzeczowego majątku trwałego</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="Pasywa_X_2" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Aktywów finansowych dostępnych do sprzedaży</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_11" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Pasywa_XI" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Zysk (strata) z lat ubiegłych</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_12" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Pasywa_XII" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Zysk (strata) netto</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_13" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="Pasywa_XIII" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Fundusze łącznie</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_14" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="WspolczynnikWyplacalnosci" type="dtsf:TWspolczynnikiPozycji">
+				<xsd:annotation>
+					<xsd:documentation>Współczynnik wypłacalności</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="ZobowiazaniaPozabilansoweMSKOKWTys">
+		<xsd:annotation>
+			<xsd:documentation>Zobowiązania pozabilansowe udzielone i otrzymane</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="dtsf:TKwotyPozycjiTys">
+				<xsd:sequence minOccurs="0">
+					<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+						<xsd:annotation>
+							<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+						</xsd:annotation>
+					</xsd:element>
+					<xsd:element name="ZobowiazaniaPozabilansowe_1" minOccurs="0">
+						<xsd:annotation>
+							<xsd:documentation>Zobowiązania udzielone</xsd:documentation>
+						</xsd:annotation>
+						<xsd:complexType>
+							<xsd:complexContent>
+								<xsd:extension base="dtsf:TKwotyPozycjiTys">
+									<xsd:sequence minOccurs="0">
+										<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+											<xsd:annotation>
+												<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="ZobowiazaniaPozabilansowe_1_A" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+											<xsd:annotation>
+												<xsd:documentation>Linie kredytowe</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+											<xsd:annotation>
+												<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="ZobowiazaniaPozabilansowe_1_B" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+											<xsd:annotation>
+												<xsd:documentation>Poręczenia</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+											<xsd:annotation>
+												<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="ZobowiazaniaPozabilansowe_1_C" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+											<xsd:annotation>
+												<xsd:documentation>Inne</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+											<xsd:annotation>
+												<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+									</xsd:sequence>
+								</xsd:extension>
+							</xsd:complexContent>
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+						<xsd:annotation>
+							<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+						</xsd:annotation>
+					</xsd:element>
+					<xsd:element name="ZobowiazaniaPozabilansowe_2" minOccurs="0">
+						<xsd:annotation>
+							<xsd:documentation>Zobowiązania otrzymane</xsd:documentation>
+						</xsd:annotation>
+						<xsd:complexType>
+							<xsd:complexContent>
+								<xsd:extension base="dtsf:TKwotyPozycjiTys">
+									<xsd:sequence minOccurs="0">
+										<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+											<xsd:annotation>
+												<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="ZobowiazaniaPozabilansowe_2_A" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+											<xsd:annotation>
+												<xsd:documentation>Linie kredytowe</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+											<xsd:annotation>
+												<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="ZobowiazaniaPozabilansowe_2_B" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+											<xsd:annotation>
+												<xsd:documentation>Gwarancje</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+											<xsd:annotation>
+												<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="ZobowiazaniaPozabilansowe_2_C" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+											<xsd:annotation>
+												<xsd:documentation>Poręczenia</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+											<xsd:annotation>
+												<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+									</xsd:sequence>
+								</xsd:extension>
+							</xsd:complexContent>
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+						<xsd:annotation>
+							<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+						</xsd:annotation>
+					</xsd:element>
+					<xsd:element name="ZobowiazaniaPozabilansowe_3" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+						<xsd:annotation>
+							<xsd:documentation>Pozostałe</xsd:documentation>
+						</xsd:annotation>
+					</xsd:element>
+					<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+						<xsd:annotation>
+							<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+						</xsd:annotation>
+					</xsd:element>
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<xsd:complexType name="RZiSMSKOKWTys">
+		<xsd:annotation>
+			<xsd:documentation>Rachunek zysków i strat kasy</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence minOccurs="0">
+			<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="I" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Przychody z tytułu odsetek</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TKwotyPozycjiTys">
+							<xsd:sequence minOccurs="0">
+								<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_1" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Aktywa finansowe wyceniane w wartości godziwej przez wynik finansowy, w tym aktywa finansowe przeznaczone do obrotu</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_2" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Aktywa finansowe dostępne do sprzedaży</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_3" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Aktywa finansowe utrzymywane do terminu wymagalności</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_4" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Kredyty i pożyczki oraz inne należności</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_5" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_5" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Inne aktywa</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_6" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="II" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Koszty z tytułu odsetek</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TKwotyPozycjiTys">
+							<xsd:sequence minOccurs="0">
+								<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_1" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Aktywa finansowe wyceniane w wartości godziwej przez wynik finansowy, w tym aktywa finansowe przeznaczone do obrotu</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_2" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Zobowiązania finansowe wyceniane metodą skorygowanej ceny nabycia</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_3" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Pozostałe zobowiązania</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="III" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Wynik z tytułu odsetek (I-II)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="IV" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Przychody z tytułu dywidend</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_5" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="V" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Przychody z tytułu prowizji</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_6" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="VI" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Koszty z tytułu prowizji</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_7" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="VII" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Wynik z tytułu prowizji (V-VI)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_8" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="VIII" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Zrealizowany wynik z aktywów finansowych i zobowiązań finansowych innych niż wyceniane w wartości godziwej przez wynik finansowy oraz innych niż przeznaczone do obrotu - netto</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TKwotyPozycjiTys">
+							<xsd:sequence minOccurs="0">
+								<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="VIII_1" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Aktywa finansowe dostępne do sprzedaży</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="VIII_2" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Aktywa finansowe utrzymywane do terminu wymagalności</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="VIII_3" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Kredyty i pożyczki oraz inne należności</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="VIII_4" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Zobowiązania finansowe wyceniane metodą skorygowanej ceny nabycia</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_5" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="VIII_5" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Pozostałe zrealizowane zyski (straty)</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_6" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_9" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="IX" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Wynik z tytułu aktywów finansowych i zobowiązań finansowych wycenianych w wartości godziwej przez wynik finansowy, w tym przeznaczonych do obrotu - netto</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_10" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="X" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Wynik z tytułu różnic kursowych - netto</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_11" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XI" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Wynik działalności kasy (III+IV+VII+/-VIII+/-IX+/-X)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_12" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XII" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Pozostałe przychody operacyjne, w tym rozwiązane odpisy aktualizujące z tytułu utraty wartości aktywów niefinansowych</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_13" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XIII" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Pozostałe koszty operacyjne, w tym odpisy aktualizujące z tytułu utraty wartości aktywów niefinansowych</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_14" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XIV" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Koszty działania kasy</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TKwotyPozycjiTys">
+							<xsd:sequence minOccurs="0">
+								<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XIV_1" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Amortyzacja</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XIV_2" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Zużycie materiałów i energii</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XIV_3" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Usługi obce</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XIV_4" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Bieżące wpłaty na fundusz stabilizacyjny</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_5" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XIV_5" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Podatki i opłaty</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_6" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XIV_6" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Wynagrodzenia oraz ubezpieczenia społeczne i inne świadczenia</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_7" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XIV_7" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Pozostałe koszty rodzajowe</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_8" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_15" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XV" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Rezerwy i rozwiązane rezerwy - netto</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TKwotyPozycjiTys">
+							<xsd:sequence minOccurs="0">
+								<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XV_1" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Na zobowiązania pozabilansowe finansowe</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XV_2" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Pozostałe rezerwy</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_16" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XVI" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Odpisy aktualizujące z tytułu utraty wartości i rozwiązane odpisy aktualizujące z tytułu utraty wartości aktywów finansowych - netto</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TKwotyPozycjiTys">
+							<xsd:sequence minOccurs="0">
+								<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XVI_1" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Aktywa finansowe dostępne do sprzedaży</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XVI_2" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Aktywa finansowe utrzymywane do terminu wymagalności</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XVI_3" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Kredyty i pożyczki oraz inne należności</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_4" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_17" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XVII" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Wynik działalności operacyjnej (XI+XII-XIII-XIV-XV+/-XVI)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_18" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XVIII" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Wynik operacji nadzwyczajnych</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TKwotyPozycjiTys">
+							<xsd:sequence minOccurs="0">
+								<xsd:element name="PozycjaUszczegolawiajaca_1" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XVIII_1" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Zyski nadzwyczajne</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_2" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="XVIII_2" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Straty nadzwyczajne</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca_3" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_19" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XIX" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Zysk (strata) brutto (XVII+/-XVIII)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_20" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XX" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Podatek dochodowy</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_21" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XXI" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Pozostałe obowiązkowe zmniejszenie zysku (zmniejszenie straty)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_22" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XXII" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Zysk (strata) netto (XIX-XX+/-XXI)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca_23" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>

@@ -1,0 +1,3916 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2025 (x64) (https://www.altova.com) by  (APLIKACJE KRYTYCZNE sp. z o.o.) -->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:dtsf="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2025/07/31/eD/StrukturyDanychSprFin/" xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/09/13/eD/DefinicjeTypy/" xmlns:fi="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2025/07/31/eD/FunduszInwestycyjnyStruktury/" xmlns:kck="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2025/01/01/eD/KodyCECHKRAJOW/" targetNamespace="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2025/07/31/eD/FunduszInwestycyjnyStruktury/" elementFormDefault="qualified" attributeFormDefault="unqualified" version="1.0" xml:lang="pl">
+	<xsd:import namespace="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/09/13/eD/DefinicjeTypy/" schemaLocation="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/09/13/eD/DefinicjeTypy/StrukturyDanych_v12-0E.xsd"/>
+	<xsd:import namespace="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2025/01/01/eD/KodyCECHKRAJOW/" schemaLocation="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2025/01/01/eD/KodyCECHKRAJOW/KodyCechKrajowWaluty_v6-0E.xsd"/>
+	<xsd:import namespace="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2025/07/31/eD/StrukturyDanychSprFin/" schemaLocation="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2025/07/31/eD/StrukturyDanychSprFin/StrukturyDanychSprFin_v2-0E.xsd"/>
+	<xsd:complexType name="TNaglowekSprawozdaniaFinansowegoFunduszInwestycyjny">
+		<xsd:annotation>
+			<xsd:documentation>Nagłówek sprawozdania finansowego dla funduszu inwestycyjnego</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="dtsf:TNaglowekSprawozdaniaFinansowego">
+				<xsd:sequence>
+					<xsd:element name="KodSprawozdania" fixed="SprFinFunduszInwestycyjny">
+						<xsd:complexType>
+							<xsd:simpleContent>
+								<xsd:extension base="xsd:string">
+									<xsd:attribute name="kodSystemowy" type="xsd:string" use="required" fixed="SFFI (2)"/>
+									<xsd:attribute name="wersjaSchemy" type="xsd:string" use="required" fixed="1-0E"/>
+								</xsd:extension>
+							</xsd:simpleContent>
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="WariantSprawozdania">
+						<xsd:simpleType>
+							<xsd:restriction base="xsd:string">
+								<xsd:enumeration value="2"/>
+							</xsd:restriction>
+						</xsd:simpleType>
+					</xsd:element>
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<xsd:complexType name="TNaglowekPolaczonegoSprawozdaniaFinansowegoFunduszuInwestycyjnego">
+		<xsd:annotation>
+			<xsd:documentation>Nagłówek sprawozdania finansowego dla połączonych funduszy inwestycyjnych</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="dtsf:TNaglowekSprawozdaniaFinansowego">
+				<xsd:sequence>
+					<xsd:element name="KodSprawozdania" fixed="PolaczoneSprawozdanieFinansoweFunduszuInwestycyjnego">
+						<xsd:complexType>
+							<xsd:simpleContent>
+								<xsd:extension base="xsd:string">
+									<xsd:attribute name="kodSystemowy" type="xsd:string" use="required" fixed="PSFFI (2)"/>
+									<xsd:attribute name="wersjaSchemy" type="xsd:string" use="required" fixed="1-0E"/>
+								</xsd:extension>
+							</xsd:simpleContent>
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="WariantSprawozdania">
+						<xsd:simpleType>
+							<xsd:restriction base="xsd:string">
+								<xsd:enumeration value="2"/>
+							</xsd:restriction>
+						</xsd:simpleType>
+					</xsd:element>
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<xsd:complexType name="TNaglowekPolaczonegoSprawozdaniaFinansowegoFunduszuInwestycyjnegoSubfundusze">
+		<xsd:annotation>
+			<xsd:documentation>Nagłówek sprawozdania finansowego dla połączonych funduszy inwestycyjnych i subfunduszy</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="dtsf:TNaglowekSprawozdaniaFinansowego">
+				<xsd:sequence>
+					<xsd:element name="KodSprawozdania" fixed="PolaczoneSprawozdanieFinansoweFunduszuInwestycyjnegoSubfundusze">
+						<xsd:complexType>
+							<xsd:simpleContent>
+								<xsd:extension base="xsd:string">
+									<xsd:attribute name="kodSystemowy" type="xsd:string" use="required" fixed="PSFFIS (2)"/>
+									<xsd:attribute name="wersjaSchemy" type="xsd:string" use="required" fixed="1-0E"/>
+								</xsd:extension>
+							</xsd:simpleContent>
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="WariantSprawozdania">
+						<xsd:simpleType>
+							<xsd:restriction base="xsd:string">
+								<xsd:enumeration value="2"/>
+							</xsd:restriction>
+						</xsd:simpleType>
+					</xsd:element>
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<xsd:complexType name="TNaglowekSprawozdaniaFinansowegoJednostkowyFunduszInwestycyjny">
+		<xsd:annotation>
+			<xsd:documentation>Nagłówek sprawozdania finansowego dla jednostkowego funduszu inwestycyjnego</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="dtsf:TNaglowekSprawozdaniaFinansowego">
+				<xsd:sequence>
+					<xsd:element name="KodSprawozdania" fixed="SprFinJednostkowyFunduszInwestycyjny">
+						<xsd:complexType>
+							<xsd:simpleContent>
+								<xsd:extension base="xsd:string">
+									<xsd:attribute name="kodSystemowy" type="xsd:string" use="required" fixed="SFJFI (2)"/>
+									<xsd:attribute name="wersjaSchemy" type="xsd:string" use="required" fixed="1-0E"/>
+								</xsd:extension>
+							</xsd:simpleContent>
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="WariantSprawozdania">
+						<xsd:simpleType>
+							<xsd:restriction base="xsd:string">
+								<xsd:enumeration value="2"/>
+							</xsd:restriction>
+						</xsd:simpleType>
+					</xsd:element>
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<xsd:complexType name="TabelaGlowna">
+		<xsd:annotation>
+			<xsd:documentation>Tabela główna</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="I" type="dtsf:TWycenyZaOkresySprawozdawczeZOpisem" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Akcje</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="II" type="dtsf:TWycenyZaOkresySprawozdawczeZOpisem" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Warranty subskrypcyjne</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="III" type="dtsf:TWycenyZaOkresySprawozdawczeZOpisem" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Prawa do akcji</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="IV" type="dtsf:TWycenyZaOkresySprawozdawczeZOpisem" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Prawa poboru</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="V" type="dtsf:TWycenyZaOkresySprawozdawczeZOpisem" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Kwity depozytowe</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="VI" type="dtsf:TWycenyZaOkresySprawozdawczeZOpisem" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Listy zastawne</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="VII" type="dtsf:TWycenyZaOkresySprawozdawczeZOpisem" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Dłużne papiery wartościowe</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="VIII" type="dtsf:TWycenyZaOkresySprawozdawczeZOpisem" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Instrumenty pochodne</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="IX" type="dtsf:TWycenyZaOkresySprawozdawczeZOpisem" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Udziały w spółkach z ograniczoną odpowiedzialnością</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="X" type="dtsf:TWycenyZaOkresySprawozdawczeZOpisem" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Jednostki uczestnictwa</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XI" type="dtsf:TWycenyZaOkresySprawozdawczeZOpisem" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Certyfikaty inwestycyjne</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XII" type="dtsf:TWycenyZaOkresySprawozdawczeZOpisem" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Tytuły uczestnictwa emitowane przez instytucje wspólnego inwestowania mające siedzibę za granicą</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XIII" type="dtsf:TWycenyZaOkresySprawozdawczeZOpisem" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Wierzytelności</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XIV" type="dtsf:TWycenyZaOkresySprawozdawczeZOpisem" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Udzielone pożyczki pieniężne</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XV" type="dtsf:TWycenyZaOkresySprawozdawczeZOpisem" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Weksle</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XVI" type="dtsf:TWycenyZaOkresySprawozdawczeZOpisem" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Depozyty</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XVII" type="dtsf:TWycenyZaOkresySprawozdawczeZOpisem" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Waluty</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XVIII" type="dtsf:TWycenyZaOkresySprawozdawczeZOpisem" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Nieruchomości</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XIX" type="dtsf:TWycenyZaOkresySprawozdawczeZOpisem" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Statki morskie</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XX" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Inne</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="Nazwa" type="xsd:string">
+							<xsd:annotation>
+								<xsd:documentation>Nazwa składnika lokat w grupie inne</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="Wycena" type="dtsf:TWycenyZaOkresySprawozdawczeZOpisem">
+							<xsd:annotation>
+								<xsd:documentation>Wycena składnika lokat w grupie inne</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="TabeleUzupelniajace">
+		<xsd:annotation>
+			<xsd:documentation>Tabela uzupełniająca</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="I" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Składnik lokat typu: akcje</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TUSuma">
+							<xsd:sequence>
+								<xsd:element name="RynekRegulowany" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Notowane na aktywnym rynku regulowanym</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TUSuma">
+												<xsd:sequence>
+													<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUAkcje" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Akcje notowane na rynku regulowanym</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="RynekNieregulowany" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Notowane na aktywnym rynku nieregulowanym</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TUSuma">
+												<xsd:sequence>
+													<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUAkcje" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Akcje notowane na rynku nieregulowanym</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="NienotowaneNaRynku" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Nienotowane na rynku aktywnym</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TUSuma">
+												<xsd:sequence>
+													<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUAkcje" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Akcje nienotowane na rynku aktywnym</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="II" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Składnik lokat typu: warranty subskrypcyjne</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TUSuma">
+							<xsd:sequence>
+								<xsd:element name="RynekRegulowany" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Notowane na aktywnym rynku regulowanym</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TUSuma">
+												<xsd:sequence>
+													<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUAkcje" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>warranty subskrypcyjne notowane na rynku regulowanym</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="RynekNieregulowany" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Notowane na aktywnym rynku nieregulowanym</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TUSuma">
+												<xsd:sequence>
+													<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUAkcje" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>warranty subskrypcyjne notowane na rynku nieregulowanym</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="NienotowaneNaRynku" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Nienotowane na aktywnym rynku</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TUSuma">
+												<xsd:sequence>
+													<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUAkcje" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>warranty subskrypcyjne nienotowane na rynku aktywnym</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="III" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Składnik lokat typu: Prawa do akcji</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TUSuma">
+							<xsd:sequence>
+								<xsd:element name="RynekRegulowany" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Notowane na aktywnym rynku regulowanym</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TUSuma">
+												<xsd:sequence>
+													<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUAkcje" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Prawa do akcji notowane na rynku regulowanym</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="RynekNieregulowany" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Notowane na aktywnym rynku nieregulowanym</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TUSuma">
+												<xsd:sequence>
+													<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUAkcje" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Prawa do akcji notowane na rynku nieregulowanym</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="NienotowaneNaRynku" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Nienotowane na rynku aktywnym</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TUSuma">
+												<xsd:sequence>
+													<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUAkcje" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Prawa do akcji nienotowane na rynku aktywnym</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="IV" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Składnik lokat typu: Prawa poboru</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TUSuma">
+							<xsd:sequence>
+								<xsd:element name="RynekRegulowany" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Notowane na aktywnym rynku regulowanym</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TUSuma">
+												<xsd:sequence>
+													<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUAkcje" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Prawa poboru notowane na rynku regulowanym</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="RynekNieregulowany" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Notowane na aktywnym rynku nieregulowanym</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TUSuma">
+												<xsd:sequence>
+													<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUAkcje" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Prawa poboru notowane na rynku nieregulowanym</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="NienotowaneNaRynku" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Nienotowane na rynku aktywnym</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TUSuma">
+												<xsd:sequence>
+													<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUAkcje" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Prawa poboru nienotowane na rynku aktywnym</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="V" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Składnik lokat typu: Kwity depozytowe</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TUSuma">
+							<xsd:sequence>
+								<xsd:element name="RynekRegulowany" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Notowane na aktywnym rynku regulowanym</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TUSuma">
+												<xsd:sequence>
+													<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUAkcje" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Kwity depozytowe notowane na rynku regulowanym</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="RynekNieregulowany" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Notowane na aktywnym rynku nieregulowanym</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TUSuma">
+												<xsd:sequence>
+													<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUAkcje" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Kwity depozytowe notowane na rynku nieregulowanym</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="NienotowaneNaRynku" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Nienotowane na rynku aktywnym</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TUSuma">
+												<xsd:sequence>
+													<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUAkcje" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Kwity depozytowe nienotowane na rynku aktywnym</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="VI" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Składnik lokat typu: Listy zastawne</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TUSuma">
+							<xsd:sequence>
+								<xsd:element name="RynekRegulowany" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Notowane na aktywnym rynku regulowanym</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TUSuma">
+												<xsd:sequence>
+													<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUListy" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Listy zastawne notowane na rynku regulowanym</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="RynekNieregulowany" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Notowane na aktywnym rynku nieregulowanym</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TUSuma">
+												<xsd:sequence>
+													<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUListy" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Listy zastawne notowane na rynku nieregulowanym</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="NienotowaneNaRynku" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Nienotowane na rynku aktywnym</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TUSuma">
+												<xsd:sequence>
+													<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUListy" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Listy zastawne nienotowane na rynku aktywnym</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="VII" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Dłużne papiery wartościowe</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TUSuma">
+							<xsd:sequence>
+								<xsd:element name="VII_1" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>O terminie wykupu do 1 roku</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TUSuma">
+												<xsd:sequence>
+													<xsd:element name="VII_1_1" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Składnik lokat typu: Obligacje</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TUSuma">
+																	<xsd:sequence>
+																		<xsd:element name="RynekRegulowany" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Notowane na aktywnym rynku regulowanym</xsd:documentation>
+																			</xsd:annotation>
+																			<xsd:complexType>
+																				<xsd:complexContent>
+																					<xsd:extension base="dtsf:TUSuma">
+																						<xsd:sequence>
+																							<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUPapiery" minOccurs="0" maxOccurs="unbounded">
+																								<xsd:annotation>
+																									<xsd:documentation>Obligacje notowane na rynku regulowanym</xsd:documentation>
+																								</xsd:annotation>
+																							</xsd:element>
+																						</xsd:sequence>
+																					</xsd:extension>
+																				</xsd:complexContent>
+																			</xsd:complexType>
+																		</xsd:element>
+																		<xsd:element name="RynekNieregulowany" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Notowane na aktywnym rynku nieregulowanym</xsd:documentation>
+																			</xsd:annotation>
+																			<xsd:complexType>
+																				<xsd:complexContent>
+																					<xsd:extension base="dtsf:TUSuma">
+																						<xsd:sequence>
+																							<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUPapiery" minOccurs="0" maxOccurs="unbounded">
+																								<xsd:annotation>
+																									<xsd:documentation>Obligacje notowane na rynku nieregulowanym</xsd:documentation>
+																								</xsd:annotation>
+																							</xsd:element>
+																						</xsd:sequence>
+																					</xsd:extension>
+																				</xsd:complexContent>
+																			</xsd:complexType>
+																		</xsd:element>
+																		<xsd:element name="NienotowaneNaRynku" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Nienotowane na rynku aktywnym</xsd:documentation>
+																			</xsd:annotation>
+																			<xsd:complexType>
+																				<xsd:complexContent>
+																					<xsd:extension base="dtsf:TUSuma">
+																						<xsd:sequence>
+																							<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUPapiery" minOccurs="0" maxOccurs="unbounded">
+																								<xsd:annotation>
+																									<xsd:documentation>Obligacje nienotowane na rynku aktywnym</xsd:documentation>
+																								</xsd:annotation>
+																							</xsd:element>
+																						</xsd:sequence>
+																					</xsd:extension>
+																				</xsd:complexContent>
+																			</xsd:complexType>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="VII_1_2" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Składnik lokat typu: Bony skarbowe</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TUSuma">
+																	<xsd:sequence>
+																		<xsd:element name="RynekRegulowany" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Notowane na aktywnym rynku regulowanym</xsd:documentation>
+																			</xsd:annotation>
+																			<xsd:complexType>
+																				<xsd:complexContent>
+																					<xsd:extension base="dtsf:TUSuma">
+																						<xsd:sequence>
+																							<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUPapiery" minOccurs="0" maxOccurs="unbounded">
+																								<xsd:annotation>
+																									<xsd:documentation>Bony skarbowe notowane na rynku regulowanym</xsd:documentation>
+																								</xsd:annotation>
+																							</xsd:element>
+																						</xsd:sequence>
+																					</xsd:extension>
+																				</xsd:complexContent>
+																			</xsd:complexType>
+																		</xsd:element>
+																		<xsd:element name="RynekNieregulowany" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Notowane na aktywnym rynku nieregulowanym</xsd:documentation>
+																			</xsd:annotation>
+																			<xsd:complexType>
+																				<xsd:complexContent>
+																					<xsd:extension base="dtsf:TUSuma">
+																						<xsd:sequence>
+																							<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUPapiery" minOccurs="0" maxOccurs="unbounded">
+																								<xsd:annotation>
+																									<xsd:documentation>Bony skarbowe notowane na rynku nieregulowanym</xsd:documentation>
+																								</xsd:annotation>
+																							</xsd:element>
+																						</xsd:sequence>
+																					</xsd:extension>
+																				</xsd:complexContent>
+																			</xsd:complexType>
+																		</xsd:element>
+																		<xsd:element name="NienotowaneNaRynku" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Nienotowane na rynku aktywnym</xsd:documentation>
+																			</xsd:annotation>
+																			<xsd:complexType>
+																				<xsd:complexContent>
+																					<xsd:extension base="dtsf:TUSuma">
+																						<xsd:sequence>
+																							<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUPapiery" minOccurs="0" maxOccurs="unbounded">
+																								<xsd:annotation>
+																									<xsd:documentation>Bony skarbowe nienotowane na rynku aktywnym</xsd:documentation>
+																								</xsd:annotation>
+																							</xsd:element>
+																						</xsd:sequence>
+																					</xsd:extension>
+																				</xsd:complexContent>
+																			</xsd:complexType>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="VII_1_3" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Składnik lokat typu: Bony pieniężne</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TUSuma">
+																	<xsd:sequence>
+																		<xsd:element name="RynekRegulowany" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Notowane na aktywnym rynku regulowanym</xsd:documentation>
+																			</xsd:annotation>
+																			<xsd:complexType>
+																				<xsd:complexContent>
+																					<xsd:extension base="dtsf:TUSuma">
+																						<xsd:sequence>
+																							<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUPapiery" minOccurs="0" maxOccurs="unbounded">
+																								<xsd:annotation>
+																									<xsd:documentation>Bony pieniężne notowane na rynku regulowanym</xsd:documentation>
+																								</xsd:annotation>
+																							</xsd:element>
+																						</xsd:sequence>
+																					</xsd:extension>
+																				</xsd:complexContent>
+																			</xsd:complexType>
+																		</xsd:element>
+																		<xsd:element name="RynekNieregulowany" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Notowane na aktywnym rynku nieregulowanym</xsd:documentation>
+																			</xsd:annotation>
+																			<xsd:complexType>
+																				<xsd:complexContent>
+																					<xsd:extension base="dtsf:TUSuma">
+																						<xsd:sequence>
+																							<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUPapiery" minOccurs="0" maxOccurs="unbounded">
+																								<xsd:annotation>
+																									<xsd:documentation>Bony pieniężne notowane na rynku nieregulowanym</xsd:documentation>
+																								</xsd:annotation>
+																							</xsd:element>
+																						</xsd:sequence>
+																					</xsd:extension>
+																				</xsd:complexContent>
+																			</xsd:complexType>
+																		</xsd:element>
+																		<xsd:element name="NienotowaneNaRynku" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Nienotowane na rynku aktywnym</xsd:documentation>
+																			</xsd:annotation>
+																			<xsd:complexType>
+																				<xsd:complexContent>
+																					<xsd:extension base="dtsf:TUSuma">
+																						<xsd:sequence>
+																							<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUPapiery" minOccurs="0" maxOccurs="unbounded">
+																								<xsd:annotation>
+																									<xsd:documentation>Bony pieniężne nienotowane na rynku aktywnym</xsd:documentation>
+																								</xsd:annotation>
+																							</xsd:element>
+																						</xsd:sequence>
+																					</xsd:extension>
+																				</xsd:complexContent>
+																			</xsd:complexType>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="VII_1_4" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Składnik lokat typu: Inne</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TUSuma">
+																	<xsd:sequence>
+																		<xsd:element name="RynekRegulowany" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Notowane na aktywnym rynku regulowanym</xsd:documentation>
+																			</xsd:annotation>
+																			<xsd:complexType>
+																				<xsd:complexContent>
+																					<xsd:extension base="dtsf:TUSuma">
+																						<xsd:sequence>
+																							<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUPapiery" minOccurs="0" maxOccurs="unbounded">
+																								<xsd:annotation>
+																									<xsd:documentation>Inne składniki lokat notowane na rynku regulowanym</xsd:documentation>
+																								</xsd:annotation>
+																							</xsd:element>
+																						</xsd:sequence>
+																					</xsd:extension>
+																				</xsd:complexContent>
+																			</xsd:complexType>
+																		</xsd:element>
+																		<xsd:element name="RynekNieregulowany" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Notowane na aktywnym rynku nieregulowanym</xsd:documentation>
+																			</xsd:annotation>
+																			<xsd:complexType>
+																				<xsd:complexContent>
+																					<xsd:extension base="dtsf:TUSuma">
+																						<xsd:sequence>
+																							<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUPapiery" minOccurs="0" maxOccurs="unbounded">
+																								<xsd:annotation>
+																									<xsd:documentation>Inne składniki lokat notowane na rynku nieregulowanym</xsd:documentation>
+																								</xsd:annotation>
+																							</xsd:element>
+																						</xsd:sequence>
+																					</xsd:extension>
+																				</xsd:complexContent>
+																			</xsd:complexType>
+																		</xsd:element>
+																		<xsd:element name="NienotowaneNaRynku" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Nienotowane na rynku aktywnym</xsd:documentation>
+																			</xsd:annotation>
+																			<xsd:complexType>
+																				<xsd:complexContent>
+																					<xsd:extension base="dtsf:TUSuma">
+																						<xsd:sequence>
+																							<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUPapiery" minOccurs="0" maxOccurs="unbounded">
+																								<xsd:annotation>
+																									<xsd:documentation>Inne składniki lokat nienotowane na rynku aktywnym</xsd:documentation>
+																								</xsd:annotation>
+																							</xsd:element>
+																						</xsd:sequence>
+																					</xsd:extension>
+																				</xsd:complexContent>
+																			</xsd:complexType>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="VII_2" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>O terminie wykupu powyżej 1 roku</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TUSuma">
+												<xsd:sequence>
+													<xsd:element name="VII_2_1" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Składnik lokat typu: Obligacje</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TUSuma">
+																	<xsd:sequence>
+																		<xsd:element name="RynekRegulowany" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Notowane na aktywnym rynku regulowanym</xsd:documentation>
+																			</xsd:annotation>
+																			<xsd:complexType>
+																				<xsd:complexContent>
+																					<xsd:extension base="dtsf:TUSuma">
+																						<xsd:sequence>
+																							<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUPapiery" minOccurs="0" maxOccurs="unbounded">
+																								<xsd:annotation>
+																									<xsd:documentation>Obligacje notowane na rynku regulowanym</xsd:documentation>
+																								</xsd:annotation>
+																							</xsd:element>
+																						</xsd:sequence>
+																					</xsd:extension>
+																				</xsd:complexContent>
+																			</xsd:complexType>
+																		</xsd:element>
+																		<xsd:element name="RynekNieregulowany" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Notowane na aktywnym rynku nieregulowanym</xsd:documentation>
+																			</xsd:annotation>
+																			<xsd:complexType>
+																				<xsd:complexContent>
+																					<xsd:extension base="dtsf:TUSuma">
+																						<xsd:sequence>
+																							<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUPapiery" minOccurs="0" maxOccurs="unbounded">
+																								<xsd:annotation>
+																									<xsd:documentation>Obligacje notowane na rynku nieregulowanym</xsd:documentation>
+																								</xsd:annotation>
+																							</xsd:element>
+																						</xsd:sequence>
+																					</xsd:extension>
+																				</xsd:complexContent>
+																			</xsd:complexType>
+																		</xsd:element>
+																		<xsd:element name="NienotowaneNaRynku" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Nienotowane na rynku aktywnym</xsd:documentation>
+																			</xsd:annotation>
+																			<xsd:complexType>
+																				<xsd:complexContent>
+																					<xsd:extension base="dtsf:TUSuma">
+																						<xsd:sequence>
+																							<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUPapiery" minOccurs="0" maxOccurs="unbounded">
+																								<xsd:annotation>
+																									<xsd:documentation>Obligacje nienotowane na rynku aktywnym</xsd:documentation>
+																								</xsd:annotation>
+																							</xsd:element>
+																						</xsd:sequence>
+																					</xsd:extension>
+																				</xsd:complexContent>
+																			</xsd:complexType>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="VII_2_2" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Składnik lokat typu: Bony skarbowe</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TUSuma">
+																	<xsd:sequence>
+																		<xsd:element name="RynekRegulowany" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Notowane na aktywnym rynku regulowanym</xsd:documentation>
+																			</xsd:annotation>
+																			<xsd:complexType>
+																				<xsd:complexContent>
+																					<xsd:extension base="dtsf:TUSuma">
+																						<xsd:sequence>
+																							<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUPapiery" minOccurs="0" maxOccurs="unbounded">
+																								<xsd:annotation>
+																									<xsd:documentation>Bony skarbowe notowane na rynku regulowanym</xsd:documentation>
+																								</xsd:annotation>
+																							</xsd:element>
+																						</xsd:sequence>
+																					</xsd:extension>
+																				</xsd:complexContent>
+																			</xsd:complexType>
+																		</xsd:element>
+																		<xsd:element name="RynekNieregulowany" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Notowane na aktywnym rynku nieregulowanym</xsd:documentation>
+																			</xsd:annotation>
+																			<xsd:complexType>
+																				<xsd:complexContent>
+																					<xsd:extension base="dtsf:TUSuma">
+																						<xsd:sequence>
+																							<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUPapiery" minOccurs="0" maxOccurs="unbounded">
+																								<xsd:annotation>
+																									<xsd:documentation>Bony skarbowe notowane na rynku nieregulowanym</xsd:documentation>
+																								</xsd:annotation>
+																							</xsd:element>
+																						</xsd:sequence>
+																					</xsd:extension>
+																				</xsd:complexContent>
+																			</xsd:complexType>
+																		</xsd:element>
+																		<xsd:element name="NienotowaneNaRynku" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Nienotowane na rynku aktywnym</xsd:documentation>
+																			</xsd:annotation>
+																			<xsd:complexType>
+																				<xsd:complexContent>
+																					<xsd:extension base="dtsf:TUSuma">
+																						<xsd:sequence>
+																							<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUPapiery" minOccurs="0" maxOccurs="unbounded">
+																								<xsd:annotation>
+																									<xsd:documentation>Bony skarbowe nienotowane na rynku aktywnym</xsd:documentation>
+																								</xsd:annotation>
+																							</xsd:element>
+																						</xsd:sequence>
+																					</xsd:extension>
+																				</xsd:complexContent>
+																			</xsd:complexType>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="VII_2_3" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Składnik lokat typu: Bony pieniężne</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TUSuma">
+																	<xsd:sequence>
+																		<xsd:element name="RynekRegulowany" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Notowane na aktywnym rynku regulowanym</xsd:documentation>
+																			</xsd:annotation>
+																			<xsd:complexType>
+																				<xsd:complexContent>
+																					<xsd:extension base="dtsf:TUSuma">
+																						<xsd:sequence>
+																							<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUPapiery" minOccurs="0" maxOccurs="unbounded">
+																								<xsd:annotation>
+																									<xsd:documentation>Bony pieniężne notowane na rynku regulowanym</xsd:documentation>
+																								</xsd:annotation>
+																							</xsd:element>
+																						</xsd:sequence>
+																					</xsd:extension>
+																				</xsd:complexContent>
+																			</xsd:complexType>
+																		</xsd:element>
+																		<xsd:element name="RynekNieregulowany" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Notowane na aktywnym rynku nieregulowanym</xsd:documentation>
+																			</xsd:annotation>
+																			<xsd:complexType>
+																				<xsd:complexContent>
+																					<xsd:extension base="dtsf:TUSuma">
+																						<xsd:sequence>
+																							<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUPapiery" minOccurs="0" maxOccurs="unbounded">
+																								<xsd:annotation>
+																									<xsd:documentation>Bony pieniężne notowane na rynku nieregulowanym</xsd:documentation>
+																								</xsd:annotation>
+																							</xsd:element>
+																						</xsd:sequence>
+																					</xsd:extension>
+																				</xsd:complexContent>
+																			</xsd:complexType>
+																		</xsd:element>
+																		<xsd:element name="NienotowaneNaRynku" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Nienotowane na rynku aktywnym</xsd:documentation>
+																			</xsd:annotation>
+																			<xsd:complexType>
+																				<xsd:complexContent>
+																					<xsd:extension base="dtsf:TUSuma">
+																						<xsd:sequence>
+																							<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUPapiery" minOccurs="0" maxOccurs="unbounded">
+																								<xsd:annotation>
+																									<xsd:documentation>Bony pieniężne nienotowane na rynku aktywnym</xsd:documentation>
+																								</xsd:annotation>
+																							</xsd:element>
+																						</xsd:sequence>
+																					</xsd:extension>
+																				</xsd:complexContent>
+																			</xsd:complexType>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="VII_2_4" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Składnik lokat typu: Inne</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TUSuma">
+																	<xsd:sequence>
+																		<xsd:element name="RynekRegulowany" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Notowane na aktywnym rynku regulowanym</xsd:documentation>
+																			</xsd:annotation>
+																			<xsd:complexType>
+																				<xsd:complexContent>
+																					<xsd:extension base="dtsf:TUSuma">
+																						<xsd:sequence>
+																							<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUPapiery" minOccurs="0" maxOccurs="unbounded">
+																								<xsd:annotation>
+																									<xsd:documentation>Inne składniki lokat notowane na rynku regulowanym</xsd:documentation>
+																								</xsd:annotation>
+																							</xsd:element>
+																						</xsd:sequence>
+																					</xsd:extension>
+																				</xsd:complexContent>
+																			</xsd:complexType>
+																		</xsd:element>
+																		<xsd:element name="RynekNieregulowany" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Notowane na aktywnym rynku nieregulowanym</xsd:documentation>
+																			</xsd:annotation>
+																			<xsd:complexType>
+																				<xsd:complexContent>
+																					<xsd:extension base="dtsf:TUSuma">
+																						<xsd:sequence>
+																							<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUPapiery" minOccurs="0" maxOccurs="unbounded">
+																								<xsd:annotation>
+																									<xsd:documentation>Inne składniki lokat notowane na rynku nieregulowanym</xsd:documentation>
+																								</xsd:annotation>
+																							</xsd:element>
+																						</xsd:sequence>
+																					</xsd:extension>
+																				</xsd:complexContent>
+																			</xsd:complexType>
+																		</xsd:element>
+																		<xsd:element name="NienotowaneNaRynku" minOccurs="0">
+																			<xsd:annotation>
+																				<xsd:documentation>Nienotowane na rynku aktywnym</xsd:documentation>
+																			</xsd:annotation>
+																			<xsd:complexType>
+																				<xsd:complexContent>
+																					<xsd:extension base="dtsf:TUSuma">
+																						<xsd:sequence>
+																							<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUPapiery" minOccurs="0" maxOccurs="unbounded">
+																								<xsd:annotation>
+																									<xsd:documentation>Inne składniki lokat nienotowane na rynku aktywnym</xsd:documentation>
+																								</xsd:annotation>
+																							</xsd:element>
+																						</xsd:sequence>
+																					</xsd:extension>
+																				</xsd:complexContent>
+																			</xsd:complexType>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="VIII" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Instrumenty pochodne</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TUSuma">
+							<xsd:sequence>
+								<xsd:element name="VIII_1" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Składnik lokat typu: Wystandaryzowane instrumenty pochodne</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TUSuma">
+												<xsd:sequence>
+													<xsd:element name="RynekRegulowany" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Notowane na aktywnym rynku regulowanym</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TUSuma">
+																	<xsd:sequence>
+																		<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUInstrumenty" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Wystandaryzowane instrumenty pochodne notowane na rynku regulowanym</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="RynekNieregulowany" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Notowane na aktywnym rynku nieregulowanym</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TUSuma">
+																	<xsd:sequence>
+																		<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUInstrumenty" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Wystandaryzowane instrumenty pochodne notowane na rynku nieregulowanym</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="NienotowaneNaRynku" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Nienotowane na rynku aktywnym</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TUSuma">
+																	<xsd:sequence>
+																		<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUInstrumenty" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Wystandaryzowane instrumenty pochodne na rynku aktywnym</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="VIII_2" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Składnik lokat typu: Niewystandaryzowane instrumenty pochodne</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TUSuma">
+												<xsd:sequence>
+													<xsd:element name="RynekRegulowany" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Notowane na aktywnym rynku regulowanym</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TUSuma">
+																	<xsd:sequence>
+																		<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUInstrumenty" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Niewystandaryzowane instrumenty pochodne notowane na rynku regulowanym</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="RynekNieregulowany" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Notowane na aktywnym rynku nieregulowanym</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TUSuma">
+																	<xsd:sequence>
+																		<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUInstrumenty" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Niewystandaryzowane instrumenty pochodne notowane na rynku nieregulowanym</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="NienotowaneNaRynku" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Nienotowane na rynku aktywnym</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TUSuma">
+																	<xsd:sequence>
+																		<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUInstrumenty" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Wystandaryzowane instrumenty pochodne na rynku aktywnym</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="IX" type="dtsf:TWierszTUUdzialy" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Udziały w spółkach z ograniczoną odpowiedzialnością</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="X" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Jednostki uczestnictwa i certyfikaty inwestycyjne</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="X_1" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Suma całkowita jednostek uczestnictwa</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:complexContent>
+									<xsd:extension base="dtsf:TUSuma2">
+										<xsd:sequence>
+											<xsd:element name="X_1_1" type="dtsf:TWierszTUJednostki" minOccurs="0" maxOccurs="unbounded">
+												<xsd:annotation>
+													<xsd:documentation>Jednostki uczestnictwa</xsd:documentation>
+												</xsd:annotation>
+											</xsd:element>
+										</xsd:sequence>
+									</xsd:extension>
+								</xsd:complexContent>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="X_2" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Certyfikaty inwestycyjne</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:complexContent>
+									<xsd:extension base="dtsf:TUSuma2">
+										<xsd:sequence>
+											<xsd:element name="RynekRegulowany" minOccurs="0">
+												<xsd:annotation>
+													<xsd:documentation>Notowane na aktywnym rynku regulowanym</xsd:documentation>
+												</xsd:annotation>
+												<xsd:complexType>
+													<xsd:complexContent>
+														<xsd:extension base="dtsf:TUSuma">
+															<xsd:sequence>
+																<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUCertyfikaty" minOccurs="0" maxOccurs="unbounded">
+																	<xsd:annotation>
+																		<xsd:documentation>Certyfikaty inwestycyjne notowane na rynku regulowanym</xsd:documentation>
+																	</xsd:annotation>
+																</xsd:element>
+															</xsd:sequence>
+														</xsd:extension>
+													</xsd:complexContent>
+												</xsd:complexType>
+											</xsd:element>
+											<xsd:element name="RynekNieregulowany" minOccurs="0">
+												<xsd:annotation>
+													<xsd:documentation>Notowane na aktywnym rynku nieregulowanym</xsd:documentation>
+												</xsd:annotation>
+												<xsd:complexType>
+													<xsd:complexContent>
+														<xsd:extension base="dtsf:TUSuma">
+															<xsd:sequence>
+																<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUCertyfikaty" minOccurs="0" maxOccurs="unbounded">
+																	<xsd:annotation>
+																		<xsd:documentation>Certyfikaty inwestycyjne notowane na rynku nieregulowanym</xsd:documentation>
+																	</xsd:annotation>
+																</xsd:element>
+															</xsd:sequence>
+														</xsd:extension>
+													</xsd:complexContent>
+												</xsd:complexType>
+											</xsd:element>
+											<xsd:element name="NienotowaneNaRynku" minOccurs="0">
+												<xsd:annotation>
+													<xsd:documentation>Nienotowane na rynku aktywnym</xsd:documentation>
+												</xsd:annotation>
+												<xsd:complexType>
+													<xsd:complexContent>
+														<xsd:extension base="dtsf:TUSuma">
+															<xsd:sequence>
+																<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUCertyfikaty" minOccurs="0" maxOccurs="unbounded">
+																	<xsd:annotation>
+																		<xsd:documentation>Certyfikaty inwestycyjne nienotowane na rynku aktywnym</xsd:documentation>
+																	</xsd:annotation>
+																</xsd:element>
+															</xsd:sequence>
+														</xsd:extension>
+													</xsd:complexContent>
+												</xsd:complexType>
+											</xsd:element>
+										</xsd:sequence>
+									</xsd:extension>
+								</xsd:complexContent>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="XI" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Tytuły uczestnictwa emitowane przez instytucje wspólnego inwestowania mające siedzibę za granicą</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TUSuma2">
+							<xsd:sequence>
+								<xsd:element name="RynekRegulowany" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Notowane na aktywnym rynku regulowanym</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TUSuma">
+												<xsd:sequence>
+													<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUTytuly" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Tytuły uczestnictwa notowane na rynku regulowanym</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="RynekNieregulowany" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Notowane na aktywnym rynku nieregulowanym</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TUSuma">
+												<xsd:sequence>
+													<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUTytuly" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Tytuły uczestnictwa notowane na rynku nieregulowanym</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="NienotowaneNaRynku" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Nienotowane na rynku aktywnym</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TUSuma">
+												<xsd:sequence>
+													<xsd:element name="SkladnikLokat" type="dtsf:TWierszTUTytuly" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Tytuły uczestnictwa nienotowane na rynku aktywnym</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="XII" type="dtsf:TWierszTUWierzytelnosci" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Wierzytelności</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XIII" type="dtsf:TWierszTUPozyczki" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Udzielone pożyczki pieniężne</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XIV" type="dtsf:TWierszTUWeksle" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Weksle</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XV" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Depozyty</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="XV_1" type="dtsf:TWierszTUDepozyty" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>W walutach państw należących do OECD</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="XV_2" type="dtsf:TWierszTUDepozyty" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>W walutach państw nienależących do OECD</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="XVI" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Waluty</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="XVI_1" type="dtsf:TWierszTUWaluty" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>W walutach państw należących do OECD</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="XVI_2" type="dtsf:TWierszTUWaluty" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>W walutach państw nienależących do OECD</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="XVII" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Nieruchomości</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="XVII_1" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Prawa własności nieruchomości</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="XVII_1_1" type="dtsf:TWierszTUNieruchomosci" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Budynki</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="XVII_1_2" type="dtsf:TWierszTUNieruchomosci" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Lokale</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="XVII_1_3" type="dtsf:TWierszTUNieruchomosci" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Grunty</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="XVII_1_4" type="dtsf:TWierszTUNieruchomosci" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Inne</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="XVII_2" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Prawa współwłasności nieruchomości</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="XVII_2_1" type="dtsf:TWierszTUNieruchomosci" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Budynki</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="XVII_2_2" type="dtsf:TWierszTUNieruchomosci" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Lokale</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="XVII_2_3" type="dtsf:TWierszTUNieruchomosci" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Grunty</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="XVII_2_4" type="dtsf:TWierszTUNieruchomosci" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Inne</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="XVII_3" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Użytkowanie wieczyste</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="XVII_3_1" type="dtsf:TWierszTUNieruchomosci" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Budynki</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="XVII_3_2" type="dtsf:TWierszTUNieruchomosci" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Lokale</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="XVII_3_3" type="dtsf:TWierszTUNieruchomosci" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Grunty</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="XVII_3_4" type="dtsf:TWierszTUNieruchomosci" minOccurs="0" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Inne</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="XVIII" type="dtsf:TWierszTUStatkiMorskie" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Statki morskie</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="XIX" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Inne lokaty</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TUSuma">
+							<xsd:sequence>
+								<xsd:element name="GrupaInnychLokat" minOccurs="0" maxOccurs="unbounded">
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TWierszTUGrupaInnychLokat"/>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="TabeleDodatkowe">
+		<xsd:annotation>
+			<xsd:documentation>Tabela dodatkowa</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="I" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Gwarantowane składniki lokat</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="I_1" type="dtsf:TWierszTDPapiery" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Papiery wartościowe gwarantowane przez Skarb Państwa</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="I_2" type="dtsf:TWierszTDPapiery" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Papiery wartościowe gwarantowane przez NBP</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="I_3" type="dtsf:TWierszTDPapiery" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Papiery wartościowe gwarantowane przez jednostki samorządu terytorialnego</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="I_4" type="dtsf:TWierszTDPapiery" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Papiery wartościowe gwarantowane przez państwa należące do OECD (z wyłączeniem Rzeczypospolitej Polskiej)</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="I_5" type="dtsf:TWierszTDPapiery" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Papiery wartościowe gwarantowane przez międzynarodowe instytucje finansowe, których członkiem jest Rzeczpospolita Polska lub przynajmniej jedno z państw należących do OECD</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="II" type="dtsf:TWierszTDInstrumenty" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Instrumenty rynku pieniężnego</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="III" type="dtsf:TWierszTDGrupyKapitalowe" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Grupy kapitałowe, o których mowa w art. 98 ustawy</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="IV" type="dtsf:TWierszTDSkladnikiLokat" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Składniki lokat nabyte od podmiotów, o których mowa w art. 107 ustawy</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="V" type="dtsf:TWierszTDPapieryOECD" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Papiery wartościowe emitowane przez międzynarodowe instytucje finansowe, których członkiem jest Rzeczpospolita Polska lub przynajmniej jedno z państw należących do OECD</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:simpleType name="TProcentowy">
+		<xsd:annotation>
+			<xsd:documentation>Wartość procentowa z dokładnością do 2 miejsc po przecinku, wartości ujemne i dodatnie oraz zero</xsd:documentation>
+		</xsd:annotation>
+		<xsd:restriction base="xsd:decimal">
+			<xsd:totalDigits value="5"/>
+			<xsd:fractionDigits value="2"/>
+			<xsd:minInclusive value="-100"/>
+			<xsd:maxInclusive value="100"/>
+			<xsd:whiteSpace value="collapse"/>
+		</xsd:restriction>
+	</xsd:simpleType>
+	<xsd:complexType name="TWartosciNaJednostke2">
+		<xsd:annotation>
+			<xsd:documentation>Nazwa kategorii oraz wartości aktywów netto na jednostkę uczestnictwa lub certyfikat inwestycyjny:
+			- na dzień kończący bieżący rok obrotowy,
+			- na dzień kończący poprzedni rok obrotowy.
+		</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="NazwaPozycji" type="etd:TTekstowy">
+				<xsd:annotation>
+					<xsd:documentation>Nazwa kategorii jednostki uczestnictwa albo certyfikatu  inwestycyjnego</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="WartoscA" type="dtsf:TRzeczywistyd2">
+				<xsd:annotation>
+					<xsd:documentation>Wartość na dzień kończący bieżący rok obrotowy</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="WartoscB" type="dtsf:TRzeczywistyd2" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Wartość na dzień kończący poprzedni rok obrotowy</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="BilansFI">
+		<xsd:annotation>
+			<xsd:documentation>Bilans</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="DataSporzadzenia" type="dtsf:TDataSF">
+				<xsd:annotation>
+					<xsd:documentation>Data dnia, na który sporządzono bilans</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="Waluta" type="kck:currCode_Type">
+				<xsd:annotation>
+					<xsd:documentation>Kod waluty, w której sporządzono bilans</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="I">
+				<xsd:annotation>
+					<xsd:documentation>Aktywa</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+							<xsd:sequence>
+								<xsd:element name="I_1" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Środki pieniężne i ich ekwiwalenty</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_2" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Należności</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_3" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Transakcje reverse repo/buy-sell back</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_4" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Składniki lokat notowane na aktywnym rynku</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_5" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Składniki lokat nienotowane na aktywnym rynku</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_6" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Pozostałe aktywa</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki - nieuwzględniona powyżej</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="II" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Zobowiązania</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="III" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Aktywa netto (I-II)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="IV">
+				<xsd:annotation>
+					<xsd:documentation>Kapitał funduszu</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+							<xsd:sequence>
+								<xsd:element name="IV_1" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Kapitał wpłacony, w tym: -certyfikaty inwestycyjne nie w pełni opłacone</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="IV_2" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Kapitał wypłacony (wielkość ujemna)</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="V">
+				<xsd:annotation>
+					<xsd:documentation>Dochody zatrzymane</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+							<xsd:sequence>
+								<xsd:element name="V_1" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Zakumulowane, nierozdysponowane przychody z lokat netto</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="V_2" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Zakumulowany, nierozdysponowany zrealizowany zysk (strata) ze zbycia lokat</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="VI" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Wzrost (spadek) wartości lokat w odniesieniu do ceny nabycia</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="VII" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Kapitał funduszu i zakumulowany wynik z operacji (IV+V+/-VI)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="VIII">
+				<xsd:annotation>
+					<xsd:documentation>Liczba jednostek uczestnictwa albo zarejestrowanych certyfikatów inwestycyjnych</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TLiczbyWPozycji3d3">
+							<xsd:sequence minOccurs="0">
+								<xsd:element name="VIII_1" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Liczba jednostek uczestnictwa w podziale na kategorie jednostek uczestnictwa albo certyfikatów inwestycyjnych w podziale na serie certyfikatów</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:sequence>
+											<xsd:element name="VIII_1_1" type="etd:TTekstowy">
+												<xsd:annotation>
+													<xsd:documentation>Nazwa kategorii jednostek uczestnictwa albo serii certyfikatów inwestycyjnych</xsd:documentation>
+												</xsd:annotation>
+											</xsd:element>
+											<xsd:element name="VIII_1_2" type="dtsf:TLiczbyWPozycji3d3">
+												<xsd:annotation>
+													<xsd:documentation>Liczba jednostek uczestnictwa albo certyfikatów inwestycyjnych dla danej kategorii albo serii</xsd:documentation>
+												</xsd:annotation>
+											</xsd:element>
+											<xsd:element name="PozycjaUszczegolawiajaca" type="etd:TTekstowy" minOccurs="0" maxOccurs="unbounded">
+												<xsd:annotation>
+													<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+												</xsd:annotation>
+											</xsd:element>
+										</xsd:sequence>
+									</xsd:complexType>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="IX">
+				<xsd:annotation>
+					<xsd:documentation>Wartość aktywów netto na jednostkę uczestnictwa albo certyfikat inwestycyjny albo poszczególne kategorie jednostek uczestnictwa albo poszczególne serie certyfikatów inwestycyjnych</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="IX_1" type="fi:TWartosciNaJednostke2" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Wartość aktywów netto na jednostkę uczestnictwa (kategorię jednostek) albo certyfikat inwestycyjny (serię certyfikatów)</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="PozycjaUszczegolawiajaca" type="etd:TTekstowy" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="X" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Przewidywana liczba certyfikatów inwestycyjnych</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="X_1" type="etd:TNaturalny" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Przewidywana liczba certyfikatów inwestycyjnych na dzień kończący bieżący rok obrotowy</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="X_2" type="etd:TNaturalny" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Przewidywana liczba certyfikatów inwestycyjnych na dzień kończący poprzedni rok obrotowy</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="XI" type="dtsf:TWartosciNaJednostke2" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Rozwodniona wartość aktywów netto na certyfikat inwestycyjny</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki - nieuwzględniona powyżej</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="BilansPFI">
+		<xsd:annotation>
+			<xsd:documentation>Połączony bilans</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="DataSporzadzenia" type="dtsf:TDataSF">
+				<xsd:annotation>
+					<xsd:documentation>Data dnia, na który sporządzono bilans</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="Waluta" type="kck:currCode_Type">
+				<xsd:annotation>
+					<xsd:documentation>Kod waluty, w której sporządzono bilans</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="I">
+				<xsd:annotation>
+					<xsd:documentation>Aktywa</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+							<xsd:sequence>
+								<xsd:element name="I_1" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Środki pieniężne i ich ekwiwalenty</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_2" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Należności</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_3" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Transakcje reverse repo/buy-sell back</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_4" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Składniki lokat notowane na aktywnym rynku</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_5" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Składniki lokat nienotowane na aktywnym rynku</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_6" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Pozostałe aktywa</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="II">
+				<xsd:annotation>
+					<xsd:documentation>Zobowiązania</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+							<xsd:sequence>
+								<xsd:element name="II_1" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Zobowiązania własne subfunduszy</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_2" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Zobowiązania proporcjonalne funduszu</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="III" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Aktywa netto (I-II)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="IV">
+				<xsd:annotation>
+					<xsd:documentation>Kapitał funduszu</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+							<xsd:sequence>
+								<xsd:element name="IV_1" type="dtsf:TPozycjaSprawozdaniaTys">
+									<xsd:annotation>
+										<xsd:documentation>Kapitał wpłacony, w tym: -certyfikaty inwestycyjne nie w pełni opłacone</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="IV_2" type="dtsf:TPozycjaSprawozdaniaTys">
+									<xsd:annotation>
+										<xsd:documentation>Kapitał wypłacony (wielkość ujemna)</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="V">
+				<xsd:annotation>
+					<xsd:documentation>Dochody zatrzymane</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+							<xsd:sequence>
+								<xsd:element name="V_1" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Zakumulowane, nierozdysponowane przychody z lokat netto</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="V_2" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Zakumulowany, nierozdysponowany zrealizowany zysk (strata) ze zbycia lokat</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="VI" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Wzrost (spadek) wartości lokat w odniesieniu do ceny nabycia</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="VII" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Kapitał funduszu i zakumulowany wynik z operacji (IV+V+/-VI)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki - nieuwzględniona powyżej</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="RachunekWynikuZOperacjiFI">
+		<xsd:annotation>
+			<xsd:documentation>Rachunek wyniku z operacji</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="I">
+				<xsd:annotation>
+					<xsd:documentation>Przychody z lokat</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+							<xsd:sequence>
+								<xsd:element name="I_1" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Dywidendy i inne udziały w zyskach</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_2" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Przychody odsetkowe</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_3" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Przychody związane z posiadaniem nieruchomości</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_4" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Dodatnie saldo różnic kursowych</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_5" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Pozostałe</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki - nieuwzględniona powyżej</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="II">
+				<xsd:annotation>
+					<xsd:documentation>Koszty funduszu</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+							<xsd:sequence>
+								<xsd:element name="II_1" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Wynagrodzenie dla towarzystwa, w tym:</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TKwotyPozycjiTys">
+												<xsd:sequence>
+													<xsd:element name="II_1_1" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>- stała część wynagrodzenia,</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="II_1_2" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>- zmienna część wynagrodzenia</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="II_2" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Wynagrodzenia dla podmiotów prowadzących dystrybucję</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_3" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Opłaty dla depozytariusza</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_4" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Opłaty związane z prowadzeniem rejestru aktywów funduszu</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_5" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Opłaty za zezwolenia oraz rejestracyjne</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_6" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Usługi w zakresie rachunkowości</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_7" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Usługi w zakresie zarządzania aktywami funduszu</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_8" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Usługi prawne</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_9" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Usługi wydawnicze, w tym poligraficzne</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_10" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Koszty odsetkowe</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_11" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Koszty związane z posiadaniem nieruchomości</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_12" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Ujemne saldo różnic kursowych</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_13" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Pozostałe</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki - nieuwzględniona powyżej</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="III" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Koszty pokrywane przez towarzystwo</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="IV" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Koszty funduszu netto (II-III)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="V" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Przychody z lokat netto (I-IV)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="VI">
+				<xsd:annotation>
+					<xsd:documentation>Zrealizowany i niezrealizowany zysk (strata)</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+							<xsd:sequence>
+								<xsd:element name="VI_1" type="dtsf:TPozycjaSprawozdaniaTys">
+									<xsd:annotation>
+										<xsd:documentation>Zrealizowany zysk (strata) ze zbycia lokat</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="VI_2">
+									<xsd:annotation>
+										<xsd:documentation>Wzrost (spadek) niezrealizowanego zysku (straty) z wyceny lokat, w tym:</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+												<xsd:sequence>
+													<xsd:element name="VI_2_1" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>- z tytułu różnic kursowych</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="VII" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Wynik z operacji (V±VI)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="VIII">
+				<xsd:annotation>
+					<xsd:documentation>Wynik z operacji przypadający na jednostkę uczestnictwa albo certyfikat inwestycyjny w podziale na kategorie</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:choice>
+							<xsd:element name="VIII_1">
+								<xsd:annotation>
+									<xsd:documentation>Wynik z operacji przypadający na jednostkę uczestnictwa</xsd:documentation>
+								</xsd:annotation>
+								<xsd:complexType>
+									<xsd:sequence>
+										<xsd:element name="Kategoria" type="dtsf:TKwotyPozycjiSprawozdania" maxOccurs="unbounded">
+											<xsd:annotation>
+												<xsd:documentation>Wynik z operacji przypadający na jednostkę uczestnictwa danej kategorii</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+										<xsd:element name="PozycjaUszczegolawiajaca" type="etd:TTekstowy" minOccurs="0" maxOccurs="unbounded">
+											<xsd:annotation>
+												<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+											</xsd:annotation>
+										</xsd:element>
+									</xsd:sequence>
+								</xsd:complexType>
+							</xsd:element>
+							<xsd:element name="VIII_2">
+								<xsd:annotation>
+									<xsd:documentation>Wynik z operacji przypadający na certyfikat inwestycyjny</xsd:documentation>
+								</xsd:annotation>
+								<xsd:complexType>
+									<xsd:complexContent>
+										<xsd:extension base="dtsf:TWartosci2d3">
+											<xsd:sequence minOccurs="0">
+												<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+													<xsd:annotation>
+														<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+													</xsd:annotation>
+												</xsd:element>
+											</xsd:sequence>
+										</xsd:extension>
+									</xsd:complexContent>
+								</xsd:complexType>
+							</xsd:element>
+						</xsd:choice>
+						<xsd:element name="VIII_3" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Rozwodniony wynik z operacji przypadający na certyfikat inwestycyjny</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:complexContent>
+									<xsd:extension base="dtsf:TWartosci2d3">
+										<xsd:sequence minOccurs="0">
+											<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdania" minOccurs="0" maxOccurs="unbounded">
+												<xsd:annotation>
+													<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki</xsd:documentation>
+												</xsd:annotation>
+											</xsd:element>
+										</xsd:sequence>
+									</xsd:extension>
+								</xsd:complexContent>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki - nieuwzględniona powyżej</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="IX" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Podatek dochodowy</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki - nieuwzględniona powyżej</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="RachunekWynikuZOperacjiPFI">
+		<xsd:annotation>
+			<xsd:documentation>Rachunek wyniku z operacji</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="I">
+				<xsd:annotation>
+					<xsd:documentation>Przychody z lokat</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+							<xsd:sequence>
+								<xsd:element name="I_1" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Dywidendy i inne udziały w zyskach</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_2" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Przychody odsetkowe</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_3" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Przychody związane z posiadaniem nieruchomości</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_4" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Dodatnie saldo różnic kursowych</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_5" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Pozostałe</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki - nieuwzględniona powyżej</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="II">
+				<xsd:annotation>
+					<xsd:documentation>Koszty funduszu</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+							<xsd:sequence>
+								<xsd:element name="II_1" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Wynagrodzenie dla towarzystwa, w tym: -stała część wynagrodzenia, -zmienna część wynagrodzenia</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_2" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Wynagrodzenia dla podmiotów prowadzących dystrybucję</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_3" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Opłaty dla depozytariusza</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_4" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Opłaty związane z prowadzeniem rejestru aktywów funduszu</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_5" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Opłaty za zezwolenia oraz rejestracyjne</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_6" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Opłaty za usługi w zakresie rachunkowości</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_7" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Opłaty za usługi w zakresie zarządzania aktywami funduszu</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_8" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Opłaty za usługi prawne</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_9" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Opłaty za usługi wydawnicze, w tym poligraficzne</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_10" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Koszty odsetkowe</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_11" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Koszty związane z posiadaniem nieruchomości</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_12" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Ujemne saldo różnic kursowych</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_13" type="dtsf:TPozycjaSprawozdaniaTys" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Pozostałe</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki - nieuwzględniona powyżej</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="III" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Koszty pokrywane przez towarzystwo</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="IV" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Koszty funduszu netto (II-III)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="V" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Przychody z lokat netto (I-IV)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="VI">
+				<xsd:annotation>
+					<xsd:documentation>Zrealizowany i niezrealizowany zysk (strata)</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+							<xsd:sequence>
+								<xsd:element name="VI_1">
+									<xsd:annotation>
+										<xsd:documentation>Zrealizowany zysk (strata) ze zbycia lokat, w tym:</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys"/>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="VI_2">
+									<xsd:annotation>
+										<xsd:documentation>Wzrost (spadek) niezrealizowanego zysku (straty) z wyceny lokat, w tym:</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+												<xsd:sequence>
+													<xsd:element name="VI_2_1" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>- z tytułu różnic kursowych</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="VII" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Wynik z operacji (V±VI)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="VIII" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Podatek dochodowy</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki - nieuwzględniona powyżej</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="AktywaZmianyFI">
+		<xsd:annotation>
+			<xsd:documentation>Zestawienie zmian w aktywach netto</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="I">
+				<xsd:annotation>
+					<xsd:documentation>Zmiana wartości aktywów netto</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+							<xsd:sequence>
+								<xsd:element name="I_1" type="dtsf:TPozycjaSprawozdaniaTys">
+									<xsd:annotation>
+										<xsd:documentation>Wartość aktywów netto na koniec poprzedniego okresu sprawozdawczego</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_2">
+									<xsd:annotation>
+										<xsd:documentation>Wynik z operacji za okres sprawozdawczy (razem), w tym:</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+												<xsd:sequence>
+													<xsd:element name="I_2_A" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>przychody z lokat netto</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="I_2_B" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>zrealizowany zysk (strata) ze zbycia lokat</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="I_2_C" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>wzrost (spadek) niezrealizowanego zysku (straty) z wyceny lokat</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="I_3" type="dtsf:TPozycjaSprawozdaniaTys">
+									<xsd:annotation>
+										<xsd:documentation>Zmiana w aktywach netto z tytułu wyniku z operacji</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_4">
+									<xsd:annotation>
+										<xsd:documentation>Dystrybucja dochodów (przychodów) funduszu (razem):</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+												<xsd:sequence>
+													<xsd:element name="I_4_A" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>z przychodów z lokat netto</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="I_4_B" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>ze zrealizowanego zysku ze zbycia lokat</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="I_4_C" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>z przychodów ze zbycia lokat</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="I_5">
+									<xsd:annotation>
+										<xsd:documentation>Zmiany w kapitale w okresie sprawozdawczym (razem), w tym:</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+												<xsd:sequence>
+													<xsd:element name="I_5_A" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>zmiana kapitału wpłaconego (powiększenie kapitału z tytułu zbytych jednostek uczestnictwa albo wydanych certyfikatów inwestycyjnych)</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="I_5_B" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>zmiana kapitału wypłaconego (zmniejszenie kapitału z tytułu odkupionych jednostek uczestnictwa albo wykupionych certyfikatów inwestycyjnych)</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="I_6" type="dtsf:TPozycjaSprawozdaniaTys">
+									<xsd:annotation>
+										<xsd:documentation>Łączna zmiana aktywów netto w okresie sprawozdawczym (3-4±5)</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_7" type="dtsf:TPozycjaSprawozdaniaTys">
+									<xsd:annotation>
+										<xsd:documentation>Wartość aktywów netto na koniec okresu sprawozdawczego</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="I_8" type="dtsf:TPozycjaSprawozdaniaTys">
+									<xsd:annotation>
+										<xsd:documentation>Średnia wartość aktywów netto w okresie sprawozdawczym</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki - nieuwzględniona powyżej</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="II">
+				<xsd:annotation>
+					<xsd:documentation>Zmiana liczby jednostek uczestnictwa albo certyfikatów inwestycyjnych</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TWartosci2d3">
+							<xsd:sequence>
+								<xsd:element name="II_1">
+									<xsd:annotation>
+										<xsd:documentation>Zmiana liczby jednostek uczestnictwa albo certyfikatów inwestycyjnych w okresie sprawozdawczym:</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TWartosci2d3">
+												<xsd:sequence>
+													<xsd:element name="II_1_A">
+														<xsd:annotation>
+															<xsd:documentation>Liczba zbytych jednostek uczestnictwa albo wydanych certyfikatów inwestycyjnych</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TWartosci2d3">
+																	<xsd:sequence>
+																		<xsd:element name="Kategoria" type="dtsf:TWartosciPozycjiSprawozdania2d3" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>liczba zbytych jednostek uczestnictwa albo wydanych certyfikatów inwestycyjnych danej kategorii</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="II_1_B">
+														<xsd:annotation>
+															<xsd:documentation>Liczba odkupionych jednostek uczestnictwa albo wykupionych certyfikatów inwestycyjnych</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TWartosci2d3">
+																	<xsd:sequence>
+																		<xsd:element name="Kategoria" type="dtsf:TWartosciPozycjiSprawozdania2d3" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Liczba odkupionych jednostek uczestnictwa albo wykupionych certyfikatów inwestycyjnych danej kategorii</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="II_1_C">
+														<xsd:annotation>
+															<xsd:documentation>Saldo zmian</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TWartosci2d3">
+																	<xsd:sequence>
+																		<xsd:element name="Kategoria" type="dtsf:TWartosciPozycjiSprawozdania2d3" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Saldo zmian danej kategorii</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="II_2">
+									<xsd:annotation>
+										<xsd:documentation>Liczba jednostek uczestnictwa albo certyfikatów inwestycyjnych narastająco od początku działalności funduszu</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TWartosci2d3">
+												<xsd:sequence>
+													<xsd:element name="II_2_A">
+														<xsd:annotation>
+															<xsd:documentation>Liczba zbytych jednostek uczestnictwa albo wydanych certyfikatów inwestycyjnych</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TWartosci2d3">
+																	<xsd:sequence>
+																		<xsd:element name="Kategoria" type="dtsf:TWartosciPozycjiSprawozdania2d3" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>liczba zbytych jednostek uczestnictwa albo wydanych certyfikatów inwestycyjnych danej kategorii</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="II_2_B">
+														<xsd:annotation>
+															<xsd:documentation>Liczba odkupionych jednostek uczestnictwa albo wykupionych certyfikatów inwestycyjnych</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TWartosci2d3">
+																	<xsd:sequence>
+																		<xsd:element name="Kategoria" type="dtsf:TWartosciPozycjiSprawozdania2d3" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Liczba odkupionych jednostek uczestnictwa albo wykupionych certyfikatów inwestycyjnych danej kategorii</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="II_2_C">
+														<xsd:annotation>
+															<xsd:documentation>Saldo zmian</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:complexContent>
+																<xsd:extension base="dtsf:TWartosci2d3">
+																	<xsd:sequence>
+																		<xsd:element name="Kategoria" type="dtsf:TWartosciPozycjiSprawozdania2d3" minOccurs="0" maxOccurs="unbounded">
+																			<xsd:annotation>
+																				<xsd:documentation>Saldo zmian danej kategorii</xsd:documentation>
+																			</xsd:annotation>
+																		</xsd:element>
+																	</xsd:sequence>
+																</xsd:extension>
+															</xsd:complexContent>
+														</xsd:complexType>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="II_3">
+									<xsd:annotation>
+										<xsd:documentation>Przewidywana liczba jednostek uczestnictwa albo certyfikatów inwestycyjnych</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TWartosci2d3">
+												<xsd:sequence>
+													<xsd:element name="Kategoria" type="dtsf:TWartosciPozycjiSprawozdania2d3" minOccurs="0" maxOccurs="unbounded">
+														<xsd:annotation>
+															<xsd:documentation>Przewidywana liczba jednostek uczestnictwa albo certyfikatów inwestycyjnych danej kategorii</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki - nieuwzględniona powyżej</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="III">
+				<xsd:annotation>
+					<xsd:documentation>Zmiana wartości aktywów netto na jednostkę uczestnictwa albo certyfikat inwestycyjny</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="Wartosci" type="dtsf:TWartosciNaJednostke2" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Zmiana wartości aktywów netto na certyfikat inwestycyjny</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="III_1" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Wartość aktywów netto na jednostkę uczestnictwa albo certyfikat inwestycyjny na koniec poprzedniego okresu sprawozdawczego</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="Wartosci" type="dtsf:TWartosciNaJednostke2">
+										<xsd:annotation>
+											<xsd:documentation>Zmiana wartości aktywów netto na certyfikat inwestycyjnyna koniec poprzedniego okresu sprawozdawczego danej kategorii</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="Kategoria" type="dtsf:TWartosciNaJednostke2" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Wartość aktywów netto na jednostkę uczestnictwa albo certyfikat inwestycyjny na koniec poprzedniego okresu sprawozdawczego danej kategorii</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="III_2" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Wartość aktywów netto na jednostkę uczestnictwa albo certyfikat inwestycyjny na koniec bieżącego okresu sprawozdawczego</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="Wartosci" type="dtsf:TWartosciNaJednostke2">
+										<xsd:annotation>
+											<xsd:documentation>Zmiana wartości aktywów netto na certyfikat inwestycyjnyna koniec bieżącgo okresu sprawozdawczego</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="Kategoria" type="dtsf:TWartosciNaJednostke2" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Wartość aktywów netto na jednostkę uczestnictwa albo certyfikat inwestycyjny na koniec bieżącgo okresu sprawozdawczego danej kategorii</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="III_3" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Procentowa zmiana wartości aktywów netto na jednostkę uczestnictwa albo certyfikat inwestycyjny w okresie sprawozdawczym</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="Wartosci" type="dtsf:TUdzialLubZmianaProcentowa2">
+										<xsd:annotation>
+											<xsd:documentation>Procentowa zmiana wartości aktywów netto na certyfikat inwestycyjny w okresie sprawozdawczym</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="Kategoria" type="dtsf:TUdzialLubZmianaProcentowa2" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Procentowa zmiana wartości aktywów netto na jednostkę uczestnictwa albo certyfikat inwestycyjny danej kategorii w okresie sprawozdawczym</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="III_4" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Minimalna wartość aktywów netto na jednostkę uczestnictwa albo certyfikat inwestycyjny w okresie sprawozdawczym (ze wskazaniem daty wyceny)</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="Wartosci" type="dtsf:TWartosciNaJednostkeDataWyceny2">
+										<xsd:annotation>
+											<xsd:documentation>Minimalna wartość aktywów netto na certyfikat inwestycyjny w okresie sprawozdawczym (ze wskazaniem daty wyceny)</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="Kategoria" type="dtsf:TWartosciNaJednostkeDataWyceny2" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Minimalna wartość aktywów netto na jednostkę uczestnictwa albo certyfikat inwestycyjny danej kategorii w okresie sprawozdawczym (ze wskazaniem daty wyceny)</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="III_5" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Maksymalna wartość aktywów netto na jednostkę uczestnictwa albo certyfikat inwestycyjny w okresie sprawozdawczym (ze wskazaniem daty wyceny)</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="Wartosci" type="dtsf:TWartosciNaJednostkeDataWyceny2">
+										<xsd:annotation>
+											<xsd:documentation>Maksymalna wartość aktywów netto na certyfikat inwestycyjny w okresie sprawozdawczym (ze wskazaniem daty wyceny)</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="Kategoria" type="dtsf:TWartosciNaJednostkeDataWyceny2" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Maksymalna wartość aktywów netto na jednostkę uczestnictwa albo certyfikat inwestycyjny danej kategorii w okresie sprawozdawczym (ze wskazaniem daty wyceny)</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="III_6" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Wartość aktywów netto na jednostkę uczestnictwa albo certyfikat inwestycyjny według ostatniej wyceny w okresie sprawozdawczym</xsd:documentation>
+							</xsd:annotation>
+							<xsd:complexType>
+								<xsd:sequence>
+									<xsd:element name="Wartosci" type="dtsf:TWartosciNaJednostkeDataWyceny2">
+										<xsd:annotation>
+											<xsd:documentation>Maksymalna wartość aktywów netto na certyfikat inwestycyjny wg ostatniej wyceny w okresie sprawozdawczym (ze wskazaniem daty wyceny)</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="DataWycenyA" type="dtsf:TDataSF">
+										<xsd:annotation>
+											<xsd:documentation>Data ostatniej wyceny w bieżącym okresie sprawozdawczym wartości aktywów netto na jednostkę uczestnictwa albo certyfikat inwestycyjny danej kategorii</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="DataWycenyB" type="dtsf:TDataSF">
+										<xsd:annotation>
+											<xsd:documentation>Data ostatniej wyceny w poprzednim okresie sprawozdawczym wartości aktywów netto na jednostkę uczestnictwa albo certyfikat inwestycyjny danej kategorii</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+									<xsd:element name="Kategoria" type="dtsf:TWartosciNaJednostke2" maxOccurs="unbounded">
+										<xsd:annotation>
+											<xsd:documentation>Wartość aktywów netto na jednostkę uczestnictwa albo certyfikat inwestycyjny danej kategorii według ostatniej wyceny w okresie sprawozdawczym</xsd:documentation>
+										</xsd:annotation>
+									</xsd:element>
+								</xsd:sequence>
+							</xsd:complexType>
+						</xsd:element>
+						<xsd:element name="III_7" type="dtsf:TWartosciNaJednostke2" minOccurs="0">
+							<xsd:annotation>
+								<xsd:documentation>Rozwodniona wartość aktywów netto na certyfikat inwestycyjny</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki - nieuwzględniona powyżej</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="IV">
+				<xsd:annotation>
+					<xsd:documentation>Procentowy udział kosztów funduszu lub subfunduszu w średniej wartości aktywów netto, w tym:</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TUdzialLubZmianaProcentowa2">
+							<xsd:sequence>
+								<xsd:element name="IV_1" type="dtsf:TUdzialLubZmianaProcentowa2" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Procentowy udział wynagrodzenia dla towarzystwa</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="IV_2" type="dtsf:TUdzialLubZmianaProcentowa2" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Procentowy udział wynagrodzenia dla podmiotów prowadzących dystrybucję</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="IV_3" type="dtsf:TUdzialLubZmianaProcentowa2" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Procentowy udział opłat dla depozytariusza</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="IV_4" type="dtsf:TUdzialLubZmianaProcentowa2" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Procentowy udział opłat związanych z prowadzeniem rejestru aktywów funduszu</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="IV_5" type="dtsf:TUdzialLubZmianaProcentowa2" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Procentowy udział opłat za usługi w zakresie rachunkowości</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="IV_6" type="dtsf:TUdzialLubZmianaProcentowa2" minOccurs="0">
+									<xsd:annotation>
+										<xsd:documentation>Procentowy udział opłat za usługi w zakresie zarządzania aktywami funduszu</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki - nieuwzględniona powyżej</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki - nieuwzględniona powyżej</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="AktywaZmianyPFI">
+		<xsd:annotation>
+			<xsd:documentation>Połączone zestawienie zmian w aktywach netto. Jeżeli okres, dla którego są prezentowane zmiany, nie jest równy 12 miesiącom, wówczas zmiany wyrażone procentowo należy odnieść w stosunku rocznym</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="I" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Wartość aktywów netto na koniec poprzedniego okresu sprawozdawczego</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="II">
+				<xsd:annotation>
+					<xsd:documentation>Wynik z operacji za okres sprawozdawczy (razem), w tym:</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+							<xsd:sequence>
+								<xsd:element name="II_A" type="dtsf:TPozycjaSprawozdaniaTys">
+									<xsd:annotation>
+										<xsd:documentation>przychody z lokat netto</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_B" type="dtsf:TPozycjaSprawozdaniaTys">
+									<xsd:annotation>
+										<xsd:documentation>zrealizowany zysk (strata) ze zbycia lokat</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="II_C" type="dtsf:TPozycjaSprawozdaniaTys">
+									<xsd:annotation>
+										<xsd:documentation>wzrost (spadek) niezrealizowanego zysku (straty) z wyceny lokat</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki - nieuwzględniona powyżej</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="III" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Zmiana w aktywach netto z tytułu wyniku z operacji</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="IV">
+				<xsd:annotation>
+					<xsd:documentation>Dystrybucja dochodów (przychodów) subfunduszy (razem):</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TKwotyPozycjiTys">
+							<xsd:sequence>
+								<xsd:element name="IV_A" type="dtsf:TPozycjaSprawozdaniaTys">
+									<xsd:annotation>
+										<xsd:documentation>z przychodów z lokat netto</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="IV_B" type="dtsf:TPozycjaSprawozdaniaTys">
+									<xsd:annotation>
+										<xsd:documentation>ze zrealizowanego zysku ze zbycia lokat</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="IV_C" type="dtsf:TPozycjaSprawozdaniaTys">
+									<xsd:annotation>
+										<xsd:documentation>z przychodów ze zbycia lokat</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki - nieuwzględniona powyżej</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="V">
+				<xsd:annotation>
+					<xsd:documentation>Zmiany w kapitale w okresie sprawozdawczym (razem), w tym:</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+							<xsd:sequence>
+								<xsd:element name="V_A" type="dtsf:TPozycjaSprawozdaniaTys">
+									<xsd:annotation>
+										<xsd:documentation>zmiana kapitału wpłaconego subfunduszy (powiększenie kapitału z tytułu zbytych jednostek uczestnictwa albo wydanych certyfikatów inwestycyjnych)</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="V_B" type="dtsf:TPozycjaSprawozdaniaTys">
+									<xsd:annotation>
+										<xsd:documentation>zmiana kapitału wypłaconego subfunduszy (zmniejszenie kapitału z tytułu odkupionych jednostek uczestnictwa albo wykupionych certyfikatów inwestycyjnych)</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki - nieuwzględniona powyżej</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="VI" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Łączna zmiana aktywów netto w okresie sprawozdawczym (3-4±5)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="VII" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Wartość aktywów netto na koniec okresu sprawozdawczego</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="VIII" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Średnia wartość aktywów netto w okresie sprawozdawczym</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki - nieuwzględniona powyżej</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="PrzeplywyFI">
+		<xsd:annotation>
+			<xsd:documentation>Rachunek przepływów pieniężnych</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="A">
+				<xsd:annotation>
+					<xsd:documentation>Przepływy środków pieniężnych z działalności operacyjnej (I-II)</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+							<xsd:sequence>
+								<xsd:element name="A_I">
+									<xsd:annotation>
+										<xsd:documentation>Wpływy</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+												<xsd:sequence>
+													<xsd:element name="A_I_1" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu posiadanych lokat</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="A_I_2" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu zbycia składników lokat</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="A_I_3" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Pozostałe</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="A_II">
+									<xsd:annotation>
+										<xsd:documentation>Wydatki</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+												<xsd:sequence>
+													<xsd:element name="A_II_1" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu posiadanych lokat</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="A_II_2" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu nabycia składników lokat</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="A_II_3" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu wypłaconego wynagrodzenia dla towarzystwa</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="A_II_4" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu wypłaconego wynagrodzenia dla podmiotów prowadzących dystrybucję</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="A_II_5" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu opłat dla depozytariusza</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="A_II_6" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu opłat związanych z prowadzeniem rejestru aktywów funduszu</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="A_II_7" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu opłat za zezwolenia oraz opłat rejestracyjnych</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="A_II_8" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu usług w zakresie rachunkowości</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="A_II_9" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu usług w zakresie zarządzania aktywami funduszu</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="A_II_10" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu usług prawnych</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="A_II_11" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu posiadania nieruchomości</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="A_II_12" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Pozostałe</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki - nieuwzględniona powyżej</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="B">
+				<xsd:annotation>
+					<xsd:documentation>Przepływy środków pieniężnych z działalności finansowej (I-II)</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+							<xsd:sequence>
+								<xsd:element name="B_I">
+									<xsd:annotation>
+										<xsd:documentation>Wpływy</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+												<xsd:sequence>
+													<xsd:element name="B_I_1" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu zbycia jednostek uczestnictwa albo wydania certyfikatów inwestycyjnych</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="B_I_2" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu zaciągniętych kredytów</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="B_I_3" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu zaciągniętych pożyczek</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="B_I_4" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu spłaty udzielonych pożyczek</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="B_I_5" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Odsetki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="B_I_6" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Pozostałe</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="B_II">
+									<xsd:annotation>
+										<xsd:documentation>Wydatki</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+												<xsd:sequence>
+													<xsd:element name="B_II_1" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu odkupienia jednostek uczestnictwa albo wykupienia certyfikatów inwestycyjnych</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="B_II_2" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu spłat zaciągniętych kredytów</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="B_II_3" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu spłat zaciągniętych pożyczek</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="B_II_4" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu wyemitowanych obligacji</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="B_II_5" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu wypłaty przychodów</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="B_II_6" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu udzielonych pożyczek</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="B_II_7" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Odsetki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="B_II_8" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Pozostałe</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki - nieuwzględniona powyżej</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="C" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Skutki zmian kursów wymiany środków pieniężnych i ekwiwalentów środków pieniężnych</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="D" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Zmiana stanu środków pieniężnych netto (A+/-B)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="E" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Środki pieniężne i ekwiwalenty środków pieniężnych na początek okresu sprawozdawczego</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="F" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Środki pieniężne i ekwiwalenty środków pieniężnych na koniec okresu sprawozdawczego (E+/-D)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki - nieuwzględniona powyżej</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:complexType name="PrzeplywyPFI">
+		<xsd:annotation>
+			<xsd:documentation>Połączony rachunek przepływów pieniężnych</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="A">
+				<xsd:annotation>
+					<xsd:documentation>Przepływy środków pieniężnych z działalności operacyjnej (I-II)</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+							<xsd:sequence>
+								<xsd:element name="A_I">
+									<xsd:annotation>
+										<xsd:documentation>Wpływy</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+												<xsd:sequence>
+													<xsd:element name="A_I_1" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu posiadanych lokat</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="A_I_2" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu zbycia składników lokat</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="A_I_3" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Pozostałe</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="A_II">
+									<xsd:annotation>
+										<xsd:documentation>Wydatki</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+												<xsd:sequence>
+													<xsd:element name="A_II_1" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu posiadanych lokat</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="A_II_2" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu nabycia składników lokat</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="A_II_3" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu wypłaconego wynagrodzenia dla towarzystwa</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="A_II_4" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu wypłaconego wynagrodzenia dla podmiotów prowadzących dystrybucję</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="A_II_5" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu opłat dla depozytariusza</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="A_II_6" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu opłat związanych z prowadzeniem rejestru aktywów funduszu</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="A_II_7" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu opłat za zezwolenia oraz opłat rejestracyjnych</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="A_II_8" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu usług w zakresie rachunkowości</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="A_II_9" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu usług prawnych</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="A_II_10" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu usług wydawniczych</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="A_II_11" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Pozostałe</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki - inna niż wyżej wymienione</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="B">
+				<xsd:annotation>
+					<xsd:documentation>Przepływy środków pieniężnych z działalności finansowej (I-II)</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:complexContent>
+						<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+							<xsd:sequence>
+								<xsd:element name="B_I">
+									<xsd:annotation>
+										<xsd:documentation>Wpływy</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+												<xsd:sequence>
+													<xsd:element name="B_I_1" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu zbycia jednostek uczestnictwa albo wydania certyfikatów inwestycyjnych</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="B_I_2" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu zaciągniętych kredytów</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="B_I_3" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu zaciągniętych pożyczek</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="B_I_4" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu spłaty udzielonych pożyczek</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="B_I_5" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Odsetki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="B_I_6" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Pozostałe</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="B_II">
+									<xsd:annotation>
+										<xsd:documentation>Wydatki</xsd:documentation>
+									</xsd:annotation>
+									<xsd:complexType>
+										<xsd:complexContent>
+											<xsd:extension base="dtsf:TPozycjaSprawozdaniaTys">
+												<xsd:sequence>
+													<xsd:element name="B_II_1" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu odkupienia jednostek uczestnictwa albo wykupienia certyfikatów inwestycyjnych</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="B_II_2" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu spłat zaciągniętych kredytów</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="B_II_3" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu spłat zaciągniętych pożyczek</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="B_II_4" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu wyemitowanych obligacji</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="B_II_5" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu wypłaty przychodów</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="B_II_6" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Z tytułu udzielonych pożyczek</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="B_II_7" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Odsetki</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="B_II_8" type="dtsf:TPozycjaSprawozdaniaTys">
+														<xsd:annotation>
+															<xsd:documentation>Pozostałe</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:extension>
+										</xsd:complexContent>
+									</xsd:complexType>
+								</xsd:element>
+								<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+									<xsd:annotation>
+										<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki - inna niż wykazane powyżej</xsd:documentation>
+									</xsd:annotation>
+								</xsd:element>
+							</xsd:sequence>
+						</xsd:extension>
+					</xsd:complexContent>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="C" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Skutki zmian kursów wymiany środków pieniężnych i ekwiwalentów środków pieniężnych</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="D" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Zmiana stanu środków pieniężnych netto (A+/-B)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="E" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Środki pieniężne i ekwiwalenty środków pieniężnych na początek okresu sprawozdawczego</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="F" type="dtsf:TPozycjaSprawozdaniaTys">
+				<xsd:annotation>
+					<xsd:documentation>Środki pieniężne i ekwiwalenty środków pieniężnych na koniec okresu sprawozdawczego (E+/-D)</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="PozycjaUszczegolawiajaca" type="dtsf:TKwotyPozycjiSprawozdaniaTys" minOccurs="0" maxOccurs="unbounded">
+				<xsd:annotation>
+					<xsd:documentation>Informacja uszczegóławiająca, wynikająca z potrzeb lub specyfiki jednostki - inna niż wyżej wymienione</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+	<xsd:element name="NotyObjasniajace" type="dtsf:TInformacjaDodatkowa">
+		<xsd:annotation>
+			<xsd:documentation>Noty objaśniające</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<xsd:element name="InformacjaDodatkowa" type="dtsf:TInformacjaDodatkowa">
+		<xsd:annotation>
+			<xsd:documentation>Informacja dodatkowa</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<xsd:complexType name="JednostkowySubfunduszInwestycyjny">
+		<xsd:annotation>
+			<xsd:documentation>Struktura sprawozdania jednostkowego funduszu inwestycyjnego</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element name="Naglowek" type="fi:TNaglowekSprawozdaniaFinansowegoJednostkowyFunduszInwestycyjny">
+				<xsd:annotation>
+					<xsd:documentation>Nagłówek jednostkowego sprawozdania subfunduszu inwestycyjnego</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="NazwaSubfunduszu" type="dtsf:TNazwaFirmy">
+				<xsd:annotation>
+					<xsd:documentation>Nazwa subfunduszu, którego dotyczy jednostkowe sprawozdanie finansowe</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="ZestawienieLokat">
+				<xsd:annotation>
+					<xsd:documentation>Zestawienie lokat</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="TabelaGlowna" type="fi:TabelaGlowna">
+							<xsd:annotation>
+								<xsd:documentation>Tabela główna</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="TabeleUzupelniajace" type="fi:TabeleUzupelniajace">
+							<xsd:annotation>
+								<xsd:documentation>Tabela uzupełniająca</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+						<xsd:element name="TabeleDodatkowe" type="fi:TabeleDodatkowe">
+							<xsd:annotation>
+								<xsd:documentation>Tabela dodatkowa</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="Bilans" type="fi:BilansFI">
+				<xsd:annotation>
+					<xsd:documentation>Bilans</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="RachunekWynikuZOperacji" type="fi:RachunekWynikuZOperacjiFI">
+				<xsd:annotation>
+					<xsd:documentation>Rachunek wyniku z operacji</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="AktywaZmiany" type="fi:AktywaZmianyFI">
+				<xsd:annotation>
+					<xsd:documentation>Zestawienie zmian w aktywach netto</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
+			<xsd:element name="NotyObjasniajaceFI">
+				<xsd:annotation>
+					<xsd:documentation>Noty objasniające</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="NotaObjasniajaca" type="dtsf:TInformacjaDodatkowa" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Nota objasniająca</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="InformacjaDodatkowaFI">
+				<xsd:annotation>
+					<xsd:documentation>Informacja dodatkowa</xsd:documentation>
+				</xsd:annotation>
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="InformacjaDodatkowa" type="dtsf:TInformacjaDodatkowa" maxOccurs="unbounded">
+							<xsd:annotation>
+								<xsd:documentation>Informacja dodatkowa</xsd:documentation>
+							</xsd:annotation>
+						</xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:schema>
